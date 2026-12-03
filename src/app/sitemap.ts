@@ -4,7 +4,7 @@ import { WAGE_BENCHMARKS } from "@/data/wages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://labourswitzerland.com";
-  const lastModified = new Date("2025-03-15");
+  const lastModified = new Date("2026-12-03");
 
   // Core static pages
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -79,6 +79,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "yearly",
       priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/advertise`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.4,
     },
   ];
 

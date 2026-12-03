@@ -95,14 +95,6 @@ export function Header() {
             </span>
           </div>
 
-          <div className="flex items-center font-mono text-xs text-on-surface-variant border border-outline-variant/60 rounded px-1.5 py-0.5 bg-surface-container-lowest">
-            <span className="text-primary font-semibold px-1">EN</span>
-            <span className="text-outline-variant">|</span>
-            <span className="px-1 text-on-surface-muted" title="German legal references noted in text">DE</span>
-            <span className="text-outline-variant">|</span>
-            <span className="px-1 text-on-surface-muted" title="French legal references noted in text">FR</span>
-          </div>
-
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

@@ -256,7 +256,7 @@ export const CANTONS: Canton[] = [
     profileCategory: "other",
     hasCantonalMinWage: true,
     minWageNote: "CHF 19.75 – 20.25 / hour sector-differentiated minimum wage.",
-    withholdingTaxNote: "New 2024 Switzerland-Italy cross-border commuter tax treaty in active force.",
+    withholdingTaxNote: "Switzerland-Italy cross-border commuter tax treaty in force since 2024.",
   },
   {
     code: "UR",

@@ -1,18 +1,16 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { CantonDirectory } from "@/components/CantonDirectory";
 import { Layers, ShieldCheck, CheckCircle2, AlertTriangle, ExternalLink } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Swiss Cantons & Tax Overview: Quellensteuer & NOV | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Swiss Cantons & Tax Overview: Quellensteuer & NOV",
   description:
     "Plain-English overview of Swiss cantonal tax sovereignty. Understand the 3-tier tax system (Bund, Kanton, Gemeinde), Quellensteuer withholding, and all 26 cantonal offices.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/cantons",
-  },
-};
+  path: "/cantons",
+});
 
 export default function CantonsPage() {
   return (
@@ -54,7 +52,7 @@ export default function CantonsPage() {
 
             <div className="flex items-center gap-2 shrink-0 bg-surface-container-lowest px-3 py-2 rounded border border-outline-variant/60 shadow-sm font-mono text-xs">
               <span className="w-2 h-2 rounded-full bg-secondary"></span>
-              <span className="text-on-surface-variant uppercase">Withholding Tax Framework · 2025</span>
+              <span className="text-on-surface-variant uppercase">Withholding Tax Framework · 2026</span>
             </div>
           </div>
         </div>
@@ -66,8 +64,8 @@ export default function CantonsPage() {
           authority="ESTV / AFC"
           authorityFull="Federal Tax Administration (Eidgenössische Steuerverwaltung)"
           legalBasis="Federal Law on Direct Tax Harmonisation (StHG SR 642.14 / DBG SR 642.11)"
-          verificationPeriod="VERIFIED 2025"
-          verificationDate="Audited Jan 2025"
+          verificationPeriod="VERIFIED 2026"
+          verificationDate="Reviewed 3 December 2026"
           officialUrl="https://www.estv.admin.ch"
           sourceLabel="Federal Tax Administration Gazette"
         />

@@ -4,6 +4,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES } from "@/data/wages";
 import { ArrowRight, Clock, Scale, CheckCircle2 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
 interface Props {
   params: {
@@ -22,42 +23,40 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (params.slug === "minimum-wage-switzerland") {
-    return {
-      title: "Minimum Wage in Switzerland (2025 by Canton) | Labour Switzerland",
+    return buildPageMetadata({
+      title: "Minimum Wage in Switzerland (2026 by Canton)",
       description:
-        "Is there a minimum wage in Switzerland? There is no federal minimum wage. Discover the 5 cantons with cantonal minimum wages: Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino.",
-      alternates: {
-        canonical: "https://labourswitzerland.com/wages/minimum-wage-switzerland",
-      },
-    };
+        "Is there a minimum wage in Switzerland? There is no federal minimum wage. 2026 statutory hourly floors in Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino, with the cantonal source for each rate.",
+      path: "/wages/minimum-wage-switzerland",
+      type: "article",
+    });
   }
 
   if (params.slug === "13th-month-salary-switzerland") {
-    return {
-      title: "13th Month Salary in Switzerland Explained | Labour Switzerland",
+    return buildPageMetadata({
+      title: "13th Month Salary in Switzerland Explained",
       description:
         "Understand how the 13th month salary (13. Monatslohn / 13e salaire) works under Swiss employment law (CO Art. 322d). Pro-rata rules, tax at source, and contract customs.",
-      alternates: {
-        canonical: "https://labourswitzerland.com/wages/13th-month-salary-switzerland",
-      },
-    };
+      path: "/wages/13th-month-salary-switzerland",
+      type: "article",
+    });
   }
 
   const benchmark = WAGE_BENCHMARKS.find((b) => b.slug === params.slug);
   if (!benchmark) {
-    return {
-      title: "Wage Data Under Review | Labour Switzerland",
+    return buildPageMetadata({
+      title: "Wage Data Under Review",
       description: "Sourced statistical wage survey pending editorial verification.",
-    };
+      path: `/wages/${params.slug}`,
+    });
   }
 
-  return {
-    title: `${benchmark.title} Salary in Switzerland (2025) | Labour Switzerland`,
-    description: `Published median salary benchmark for ${benchmark.title} in Switzerland: CHF ${benchmark.medianAnnualChf.toLocaleString("de-CH")}/yr. Sourced from FSO and collective agreements.`,
-    alternates: {
-      canonical: `https://labourswitzerland.com/wages/${benchmark.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `${benchmark.title} Salary in Switzerland (2026)`,
+    description: `Published median salary benchmark for ${benchmark.title} in Switzerland: CHF ${benchmark.medianAnnualChf.toLocaleString("de-CH")}/yr. Sourced from the survey named on the page and re-checked for this 2026 guide.`,
+    path: `/wages/${benchmark.slug}`,
+    type: "article",
+  });
 }
 
 export default function WageDetailPage({ params }: Props) {
@@ -85,6 +84,9 @@ export default function WageDetailPage({ params }: Props) {
           <p className="text-base text-on-surface-variant leading-relaxed">
             There is <strong className="text-on-surface">no nationwide federal minimum wage in Switzerland</strong>. In a 2014 national referendum, Swiss voters rejected a proposed federal minimum of CHF 22/hour. Instead, minimum wage protections are enacted sovereignly by individual cantons or through Collective Employment Agreements (GAV/CCT).
           </p>
+          <p className="text-sm text-on-surface-variant leading-relaxed">
+            Hourly rates below were checked on 3 December 2026 against the publishing canton. They are gross statutory floors. Vacation and public-holiday supplements are often paid on top of hourly rates. Monthly figures are a 42-hour-week illustration (182 hours), not a cantonal payroll formula.
+          </p>
         </div>
 
         {/* Trust Card */}
@@ -92,8 +94,8 @@ export default function WageDetailPage({ params }: Props) {
           authority="FSO / SECO"
           authorityFull="State Secretariat for Economic Affairs"
           legalBasis="Federal Constitution Art. 110 / Cantonal Labor Legislation"
-          verificationPeriod="VERIFIED 2025"
-          verificationDate="Audited January 2025"
+          verificationPeriod="VERIFIED 2026"
+          verificationDate="Checked 3 December 2026"
           officialUrl="https://www.seco.admin.ch"
           sourceLabel="Federal & Cantonal Labor Inspection"
         />
@@ -196,8 +198,8 @@ export default function WageDetailPage({ params }: Props) {
           authority="SECO / CO"
           authorityFull="Swiss Code of Obligations (Obligationenrecht)"
           legalBasis="Art. 322d CO (SR 220)"
-          verificationPeriod="VERIFIED 2025"
-          verificationDate="Reviewed Jan 2025 · Editorial Team"
+          verificationPeriod="VERIFIED 2026"
+          verificationDate="Reviewed 3 December 2026 · Editorial Team"
           officialUrl="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/en"
           sourceLabel="Federal Gazette SR 220"
         />
@@ -309,6 +311,9 @@ export default function WageDetailPage({ params }: Props) {
 
         <p className="text-base text-on-surface-variant leading-relaxed">
           {benchmark.summary}
+        </p>
+        <p className="text-xs text-on-surface-muted leading-relaxed">
+          The median is the latest published baseline from the source named below. It was re-checked for this 2026 guide on 3 December 2026 and has not been replaced by a newer official earnings release.
         </p>
       </div>
 

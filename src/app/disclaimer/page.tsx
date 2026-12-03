@@ -1,15 +1,13 @@
-import { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { AlertTriangle, ShieldCheck } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Legal Disclaimer & Independence | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Legal Disclaimer & Independence",
   description:
     "Official disclaimer regarding independence, informational scope, and non-affiliation with the Swiss Federal Government, SEM, SECO, or cantonal authorities.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/disclaimer",
-  },
-};
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

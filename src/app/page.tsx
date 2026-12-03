@@ -70,7 +70,7 @@ export default function HomePage() {
               <div className="bg-surface-container-lowest p-6 rounded shadow-sm border border-outline-variant/60 flex flex-col gap-4">
                 <div className="flex items-center justify-between pb-3 border-b border-surface-container">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">
-                    Published Swiss Benchmarks (2025)
+                    Published Swiss Benchmarks (2026)
                   </span>
                   <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-semibold">
                     Overview
@@ -97,7 +97,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="pt-3 border-t border-surface-container flex items-center justify-between font-mono text-[11px] text-on-surface-muted">
-                  <span>Source: SEM Quota Bulletins &amp; FSO Surveys</span>
+                  <span>Source: SEM · Federal Council, 19 Nov 2025 (2026 caps unchanged)</span>
                 </div>
               </div>
             </div>
@@ -400,7 +400,7 @@ export default function HomePage() {
                   authorityFull="Swiss Earnings Structure Survey"
                   legalBasis="NOGA Sector 62 / BFS Report"
                   verificationPeriod="SOURCED REFERENCE"
-                  verificationDate="Reviewed Jan 2025 · Editorial Team"
+                  verificationDate="Reviewed 3 December 2026 · cited survey unchanged"
                   officialUrl="https://www.gate.bfs.admin.ch/salarium/public/index.html"
                   sourceLabel="SECO/BFS Salarium Official Tool"
                 />

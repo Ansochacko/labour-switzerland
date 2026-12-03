@@ -15,7 +15,29 @@ export function Footer() {
             </p>
             <div className="font-mono text-xs text-on-surface-variant flex items-center gap-2 pt-2">
               <span className="w-2 h-2 rounded-full bg-secondary"></span>
-              <span>Independent Reference Guide · 2025</span>
+              <span>Independent Reference Guide · 2026</span>
+            </div>
+            <div className="flex flex-col gap-2 pt-3">
+              <h3 className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">
+                Sister Guides
+              </h3>
+              <ul className="flex flex-col gap-2 text-xs text-on-surface-variant">
+                <li>
+                  <a href="https://laboureurope.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    Labour Europe
+                  </a>
+                </li>
+                <li>
+                  <a href="https://labourfinland.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    Labour Finland
+                  </a>
+                </li>
+                <li>
+                  <a href="https://labouraustralia.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    Labour Australia
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -157,13 +179,18 @@ export function Footer() {
                   Contact Editorial Team
                 </Link>
               </li>
+              <li>
+                <Link href="/advertise" className="hover:text-primary transition-colors">
+                  Advertise
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar: Removed all compliance/federal certification wording */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-on-surface-variant">
-          <p>© 2025 Labour Switzerland. Independent information resource. Figures sourced from published Swiss Federal and Cantonal authorities.</p>
+          <p>© 2026 Labour Switzerland. Independent information resource. Figures sourced from published Swiss Federal and Cantonal authorities.</p>
           <div className="font-mono text-xs flex items-center gap-2 text-on-surface-variant">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
             <span>Independent Public Guide · Not Affiliated with SEM or Swiss Cantons</span>

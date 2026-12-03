@@ -1,16 +1,14 @@
-import { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { ShieldCheck, CheckCircle2, FileText, Scale } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sourcing Methodology & Legal Standards | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Sourcing Methodology & Legal Standards",
   description:
     "How Labour Switzerland verifies Swiss residence permits, withholding tax rules, and wage benchmarks against SEM, SECO, and FSO primary statutes.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/methodology",
-  },
-};
+  path: "/methodology",
+});
 
 export default function MethodologyPage() {
   return (
@@ -36,7 +34,7 @@ export default function MethodologyPage() {
         authority="FEDLEX / SEM / FSO"
         authorityFull="Official Federal Compendium & Statistical Authority"
         legalBasis="SR 101 (Federal Constitution) / SR 142.20 (FNIA / AIG)"
-        verificationPeriod="VERIFIED 2025"
+        verificationPeriod="VERIFIED 2026"
         verificationDate="Reviewed Periodically"
         officialUrl="https://www.fedlex.admin.ch"
         sourceLabel="Federal Legislation Directory"

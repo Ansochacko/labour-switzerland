@@ -5,7 +5,7 @@ interface TrustCardProps {
   authorityFull?: string;
   legalBasis: string; // e.g. 'Art. 33 AIG (SR 142.20) / OASA Art. 19-24'
   verificationPeriod?: string; // e.g. 'SOURCED REFERENCE'
-  verificationDate?: string; // e.g. 'Reviewed Jan 2025 · Editorial Desk'
+  verificationDate?: string; // e.g. 'Reviewed 3 December 2026 · Editorial Desk'
   officialUrl?: string;
   sourceLabel?: string;
 }
@@ -15,7 +15,7 @@ export function TrustCard({
   authorityFull,
   legalBasis,
   verificationPeriod = "SOURCED REFERENCE",
-  verificationDate = "Reviewed Jan 2025 · Editorial Desk",
+  verificationDate = "Reviewed 3 December 2026 · Editorial Desk",
   officialUrl = "https://www.fedlex.admin.ch",
   sourceLabel = "Official Reference Link",
 }: TrustCardProps) {

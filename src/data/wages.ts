@@ -147,3 +147,63 @@ export const CANTONAL_MINIMUM_WAGES = [
       "Sectoral gross hourly band set by the State Council decree of 11 December 2025. National CPI was unchanged from November 2024 to November 2025, so the CHF 20.00–20.50 band stays through 31 December 2026. The published band from 1 January 2027 is CHF 20.50–21.00/hour. Hourly pay must also include vacation and public-holiday supplements. Source: ti.ch, checked 3 December 2026.",
   },
 ];
+
+export const MINIMUM_WAGE_MILESTONES: { label: string; value: string }[] = [
+  {
+    label: "1 January 2026",
+    value:
+      "Geneva CHF 24.59/hour and Basel-Stadt CHF 22.20/hour take effect. Basel-Stadt was CHF 22.00 in 2025.",
+  },
+  {
+    label: "2026, after the August CPI",
+    value:
+      "Neuchâtel: CHF 21.35/hour (CHF 21.31 in 2025). Agriculture, viticulture, and horticulture: CHF 18.15/hour.",
+  },
+  {
+    label: "Since 1 July 2024",
+    value:
+      "Jura: CHF 21.40/hour, still the statutory rate through 2026. Vacation and public-holiday pay sit outside the base.",
+  },
+  {
+    label: "Until 31 December 2026",
+    value:
+      "Ticino: CHF 20.00 to CHF 20.50/hour. From 1 January 2027 the published band is CHF 20.50 to CHF 21.00/hour.",
+  },
+  {
+    label: "1 January 2027",
+    value: "Geneva has published CHF 24.73/hour. Ticino's higher band starts on the same date.",
+  },
+];
+
+export function getMinimumWageFaqs(): { question: string; answer: string }[] {
+  const rateList = CANTONAL_MINIMUM_WAGES.map(
+    (canton) => `${canton.cantonName}: ${canton.hourlyChf}`
+  ).join("; ");
+
+  return [
+    {
+      question: "Is there a minimum wage in Switzerland?",
+      answer:
+        "No. Switzerland has no federal minimum wage. A 2014 referendum rejected a proposed federal floor of CHF 22 per hour. In 2026, five cantons set a statutory gross hourly minimum: Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino. The other 21 cantons use collective employment agreements (GAV/CCT) or standard employment contracts (NAV/CTT).",
+    },
+    {
+      question: "What are the cantonal minimum wages in 2026?",
+      answer: `The statutory gross hourly floors checked on 3 December 2026 are ${rateList}. Monthly figures on this page multiply the hourly floor by 182 hours (a 42-hour week). They are an illustration, not a cantonal payroll formula. Vacation and public-holiday supplements are often paid on top of the hourly rate.`,
+    },
+    {
+      question: "Does Zurich have a minimum wage?",
+      answer:
+        "No. Zurich has no cantonal statutory minimum wage. Pay is set by the contract and, where one applies, by a collective agreement (GAV/CCT) or a standard employment contract (NAV/CTT). The same is true in Bern, Zug, Vaud, and every canton other than Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino.",
+    },
+    {
+      question: "When do the 2026 Swiss minimum wages change?",
+      answer:
+        "Geneva indexes its rate each 1 January and has published CHF 24.73 per hour for 2027. Basel-Stadt is CHF 22.20 from 1 January 2026 (CHF 22.00 in 2025). Neuchâtel's 2026 rate is CHF 21.35 after the August consumer-price index; agriculture, viticulture, and horticulture are CHF 18.15. Jura's CHF 21.40 rate has applied since 1 July 2024 and remains the 2026 rate. Ticino's CHF 20.00 to CHF 20.50 band runs until 31 December 2026; the published band from 1 January 2027 is CHF 20.50 to CHF 21.00 per hour.",
+    },
+    {
+      question: "Does a Swiss work permit change the minimum wage?",
+      answer:
+        "No. A cantonal floor applies to work usually performed in that canton, including employees on B, L, and G permits. A non-EU B or L application is also checked against prevailing local wages. A collective agreement can set a higher floor than the statute, and it is the only floor in cantons that have no statute.",
+    },
+  ];
+}

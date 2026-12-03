@@ -61,14 +61,22 @@ export default function WagesPage() {
                   5 OF 26 CANTONS
                 </span>
               </div>
-              <div className="flex justify-between items-center text-xs text-on-surface-variant pt-1">
-                <span>Geneva (GE): CHF 24.32/h</span>
-                <span className="font-mono text-primary font-semibold">~CHF 4,426/m</span>
-              </div>
-              <div className="flex justify-between items-center text-xs text-on-surface-variant">
-                <span>Basel-Stadt (BS): CHF 21.70/h</span>
-                <span className="font-mono text-primary font-semibold">~CHF 3,950/m</span>
-              </div>
+              {CANTONAL_MINIMUM_WAGES.filter((canton) => canton.cantonCode === "GE" || canton.cantonCode === "BS").map(
+                (canton) => (
+                  <div
+                    key={canton.cantonCode}
+                    className="flex justify-between items-center gap-3 text-xs text-on-surface-variant pt-1"
+                  >
+                    <span>
+                      {canton.cantonCode === "GE" ? "Geneva" : "Basel-Stadt"} ({canton.cantonCode}):{" "}
+                      {canton.hourlyChf.replace(" / hour", "/h")}
+                    </span>
+                    <span className="font-mono text-primary font-semibold shrink-0">
+                      {canton.monthlyEstimate.replace(" / month (at 42 hrs/wk)", "/m")}
+                    </span>
+                  </div>
+                )
+              )}
               <div className="flex justify-between items-center text-xs text-on-surface-variant">
                 <span>Neuchâtel / Jura / Ticino</span>
                 <span className="font-mono text-secondary font-semibold">Cantonal Floors</span>

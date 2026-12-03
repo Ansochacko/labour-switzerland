@@ -184,6 +184,11 @@ export function Footer() {
                   Advertise
                 </Link>
               </li>
+              <li>
+                <a href="/llms.txt" className="hover:text-primary transition-colors">
+                  llms.txt for AI search
+                </a>
+              </li>
             </ul>
           </div>
         </div>

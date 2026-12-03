@@ -3,6 +3,13 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://labourswitzerland.com";
 export const SITE_NAME = "Labour Switzerland";
 
+/** ISO date of the editorial check cited on the permit and wage pages. */
+export const CONTENT_UPDATED = "2026-12-03";
+
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 /**
  * Document titles use the root template (`%s | Labour Switzerland`).
  * Social titles do not: Next.js applies `title.template` only to the

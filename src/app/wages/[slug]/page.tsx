@@ -2,9 +2,77 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
-import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES } from "@/data/wages";
-import { ArrowRight, Clock, Scale, CheckCircle2 } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  WAGE_BENCHMARKS,
+  CANTONAL_MINIMUM_WAGES,
+  MINIMUM_WAGE_MILESTONES,
+  getMinimumWageFaqs,
+} from "@/data/wages";
+import { ColumnTable, FactTable, RelatedGuides, type GuideLink } from "@/components/AnswerTables";
+import { ArrowRight, Clock } from "lucide-react";
+import { CONTENT_UPDATED, SITE_URL, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
+
+const MINIMUM_WAGE_RELATED: GuideLink[] = [
+  {
+    href: "/permits/b-permit-switzerland",
+    label: "B permit",
+    note: "Residence rules, the 4,500 non-EU quota, and the wage check on admission.",
+  },
+  {
+    href: "/permits/c-permit-switzerland",
+    label: "C permit",
+    note: "Settlement permit. Ordinary tax, with no withholding at source.",
+  },
+  {
+    href: "/permits/g-permit-switzerland",
+    label: "G permit",
+    note: "Cross-border commuters. The cantonal floor still applies to work done in that canton.",
+  },
+  {
+    href: "/permits/l-permit-switzerland",
+    label: "L permit",
+    note: "Short contracts under 12 months, with a separate 4,000 non-EU quota.",
+  },
+  {
+    href: "/wages/13th-month-salary-switzerland",
+    label: "13th month salary",
+    note: "When the extra month is owed, and how it differs from a bonus.",
+  },
+  {
+    href: "/calculator",
+    label: "Gross pay calculator",
+    note: "Convert an hourly floor or an annual offer across 12 or 13 payments.",
+  },
+  {
+    href: "/cantons",
+    label: "26 cantons",
+    note: "Tax and migration offices, including the 21 cantons with no statutory minimum.",
+  },
+  {
+    href: "/wages",
+    label: "Salary benchmarks",
+    note: "Published medians for tech, engineering, finance, and nursing.",
+  },
+];
+
+function minimumWageDescription(): string {
+  const rates = CANTONAL_MINIMUM_WAGES.map((canton) => {
+    const name =
+      canton.cantonCode === "GE"
+        ? "Geneva"
+        : canton.cantonCode === "BS"
+          ? "Basel-Stadt"
+          : canton.cantonCode === "NE"
+            ? "Neuchâtel"
+            : canton.cantonCode === "JU"
+              ? "Jura"
+              : "Ticino";
+    const hourly = canton.hourlyChf.replace(/^CHF\s+/, "").replace(" / hour", "");
+    return `${name} CHF ${hourly}`;
+  }).join(", ");
+
+  return `No federal minimum wage in Switzerland. 2026 hourly floors: ${rates}.`;
+}
 
 interface Props {
   params: {
@@ -24,9 +92,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (params.slug === "minimum-wage-switzerland") {
     return buildPageMetadata({
-      title: "Minimum Wage in Switzerland (2026 by Canton)",
-      description:
-        "Is there a minimum wage in Switzerland? There is no federal minimum wage. 2026 statutory hourly floors in Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino, with the cantonal source for each rate.",
+      title: "Minimum Wage in Switzerland by Canton (2026 Rates)",
+      description: minimumWageDescription(),
       path: "/wages/minimum-wage-switzerland",
       type: "article",
     });
@@ -62,8 +129,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function WageDetailPage({ params }: Props) {
   // SPECIAL PAGE 1: Minimum Wage in Switzerland
   if (params.slug === "minimum-wage-switzerland") {
+    const minimumWageFaqs = getMinimumWageFaqs();
+    const pageUrl = `${SITE_URL}/wages/minimum-wage-switzerland`;
+    const minimumWageJsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "FAQPage",
+          "@id": `${pageUrl}#faq`,
+          url: pageUrl,
+          mainEntity: minimumWageFaqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+        {
+          "@type": "Article",
+          "@id": `${pageUrl}#article`,
+          headline: "Minimum Wage in Switzerland by Canton (2026 Rates)",
+          description: minimumWageDescription(),
+          dateModified: CONTENT_UPDATED,
+          inLanguage: "en",
+          mainEntityOfPage: pageUrl,
+          isBasedOn: "https://www.seco.admin.ch",
+          author: {
+            "@type": "Organization",
+            name: "Labour Switzerland",
+            url: SITE_URL,
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "Labour Switzerland",
+            url: SITE_URL,
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "Wages & Benchmarks", item: `${SITE_URL}/wages` },
+            { "@type": "ListItem", position: 3, name: "Minimum Wage Switzerland", item: pageUrl },
+          ],
+        },
+      ],
+    };
+
     return (
       <div className="w-full max-w-container mx-auto px-6 py-12 flex flex-col gap-10">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(minimumWageJsonLd) }}
+        />
         <Breadcrumb
           items={[
             { name: "Wages & Benchmarks", href: "/wages" },
@@ -79,15 +199,50 @@ export default function WageDetailPage({ params }: Props) {
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-semibold text-primary tracking-tight">
-            Minimum Wage in Switzerland: The Federal Reality
+            Minimum Wage in Switzerland by Canton (2026)
           </h1>
           <p className="text-base text-on-surface-variant leading-relaxed">
-            There is <strong className="text-on-surface">no nationwide federal minimum wage in Switzerland</strong>. In a 2014 national referendum, Swiss voters rejected a proposed federal minimum of CHF 22/hour. Instead, minimum wage protections are enacted sovereignly by individual cantons or through Collective Employment Agreements (GAV/CCT).
+            There is <strong className="text-on-surface">no nationwide federal minimum wage in Switzerland</strong>. In a 2014 national referendum, Swiss voters rejected a proposed federal minimum of CHF 22/hour. In 2026, five cantons set a statutory gross hourly floor. The other 21, including Zurich, use collective employment agreements (GAV/CCT) or standard employment contracts.
           </p>
           <p className="text-sm text-on-surface-variant leading-relaxed">
             Hourly rates below were checked on 3 December 2026 against the publishing canton. They are gross statutory floors. Vacation and public-holiday supplements are often paid on top of hourly rates. Monthly figures are a 42-hour-week illustration (182 hours), not a cantonal payroll formula.
           </p>
         </div>
+
+        <section id="rates" aria-labelledby="rates-heading" className="flex flex-col gap-3">
+          <h2 id="rates-heading" className="text-2xl font-semibold text-primary">
+            2026 statutory hourly minimum wages
+          </h2>
+          <ColumnTable
+            caption="2026 statutory gross hourly minimum wages in Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino"
+            headers={["Canton", "2026 hourly floor", "Monthly illustration (42-hour week)", "Status"]}
+            rows={[
+              ...CANTONAL_MINIMUM_WAGES.map((canton) => [
+                `${canton.cantonName} (${canton.cantonCode})`,
+                canton.hourlyChf,
+                canton.monthlyEstimate,
+                canton.updated,
+              ]),
+              [
+                "Other 21 cantons",
+                "No statutory minimum",
+                "Set by contract or collective agreement",
+                "Includes Zurich, Bern, Zug, and Vaud",
+              ],
+            ]}
+          />
+        </section>
+
+        <section id="deadlines" aria-labelledby="deadlines-heading" className="flex flex-col gap-3">
+          <h2 id="deadlines-heading" className="text-2xl font-semibold text-primary">
+            Key dates
+          </h2>
+          <FactTable
+            caption="When the 2026 Swiss cantonal minimum wages apply and what is already published for 2027"
+            headers={["When", "What changes"]}
+            rows={MINIMUM_WAGE_MILESTONES}
+          />
+        </section>
 
         {/* Trust Card */}
         <TrustCard
@@ -140,13 +295,39 @@ export default function WageDetailPage({ params }: Props) {
           </div>
         </section>
 
+        <section id="faqs" aria-labelledby="faq-heading" className="flex flex-col gap-4">
+          <h2 id="faq-heading" className="text-2xl font-semibold text-primary">
+            Frequently asked questions
+          </h2>
+          <div className="flex flex-col gap-4">
+            {minimumWageFaqs.map((faq, idx) => (
+              <div
+                key={faq.question}
+                className="p-5 bg-surface-container-lowest rounded shadow-sm border border-outline-variant/60 flex flex-col gap-2"
+              >
+                <h3 className="text-sm font-semibold text-primary flex items-start gap-2">
+                  <span className="font-mono text-secondary text-xs">Q{idx + 1}:</span>
+                  <span>{faq.question}</span>
+                </h3>
+                <p className="text-xs text-on-surface-variant leading-relaxed pl-5">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <RelatedGuides links={MINIMUM_WAGE_RELATED} />
+
         {/* Collective Bargaining Accords (GAV / CCT) */}
         <section className="bg-surface-container-low p-6 rounded border border-outline-variant/60 flex flex-col gap-4">
           <h3 className="text-lg font-semibold text-primary">
             What Protects Workers in the Other 21 Cantons?
           </h3>
           <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            In cantons without a statutory minimum wage (such as Zurich, Bern, Zug, or Vaud), remuneration is regulated by <strong className="text-on-surface">Collective Bargaining Agreements (GAV / CCT)</strong> agreed between trade unions (e.g. Unia, Syna) and employer associations, or Cantonal Standard Employment Contracts (NAV / CTT) for vulnerable industries like domestic work and retail.
+            In cantons without a statutory minimum wage (such as Zurich, Bern, Zug, or Vaud), remuneration is regulated by <strong className="text-on-surface">Collective Bargaining Agreements (GAV / CCT)</strong> agreed between trade unions (e.g. Unia, Syna) and employer associations, or Cantonal Standard Employment Contracts (NAV / CTT) for vulnerable industries like domestic work and retail. A non-EU B or L permit application is also checked against prevailing local wages. The{" "}
+            <Link href="/permits/b-permit-switzerland" className="text-primary font-semibold hover:underline">
+              B permit guide
+            </Link>{" "}
+            explains that check.
           </p>
           <div className="pt-2 flex flex-wrap gap-4">
             <Link
@@ -241,6 +422,31 @@ export default function WageDetailPage({ params }: Props) {
             </Link>
           </div>
         </div>
+
+        <RelatedGuides
+          links={[
+            {
+              href: "/permits/b-permit-switzerland",
+              label: "B permit",
+              note: "Withholding tax applies on a B permit, including a 13th month paid in December.",
+            },
+            {
+              href: "/permits/c-permit-switzerland",
+              label: "C permit",
+              note: "Settlement replaces tax at source with an ordinary tax return.",
+            },
+            {
+              href: "/wages/minimum-wage-switzerland",
+              label: "Cantonal minimum wages",
+              note: "2026 hourly floors. A 13th month is separate from those statutory rates.",
+            },
+            {
+              href: "/permits/g-permit-switzerland",
+              label: "G permit",
+              note: "Cross-border commuters. December withholding depends on the bilateral treaty.",
+            },
+          ]}
+        />
       </div>
     );
   }

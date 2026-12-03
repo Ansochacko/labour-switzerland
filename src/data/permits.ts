@@ -1,5 +1,54 @@
 import { Permit } from "@/types";
 
+export const B_VS_C_DIFFERENCE = {
+  question: "What is the difference between a Swiss B permit and a C permit?",
+  answer:
+    "A B permit is a residence permit. EU/EFTA citizens with a contract of 12 months or more receive it for 5 years; non-EU/EFTA citizens receive a 1-year permit inside a federal quota. A C permit is permanent settlement: no quota, no employer tie, and an ordinary tax return instead of withholding tax. EU-15 and EFTA citizens usually qualify for a C permit after 5 continuous years on a B permit. Other nationalities qualify after 10 years, or after 5 years on the VINTA fast track. Citizens of the United States and Canada are typically eligible after 5 years.",
+};
+
+export const B_VS_C_ROWS: { feature: string; b: string; c: string }[] = [
+  {
+    feature: "What you hold",
+    b: "Residence permit (Art. 33 AIG)",
+    c: "Settlement permit (Art. 34 AIG)",
+  },
+  {
+    feature: "EU/EFTA stay",
+    b: "5 years if the contract is 12 months or longer",
+    c: "EU-15 and EFTA: eligible after 5 continuous years on a B permit",
+  },
+  {
+    feature: "Other nationalities",
+    b: "1 year, renewable, inside the 2026 quota of 4,500",
+    c: "After 10 continuous years, or 5 years on the VINTA fast track",
+  },
+  {
+    feature: "USA and Canada",
+    b: "Treated as non-EU for admission: 1-year grants and the quota",
+    c: "Typically eligible after 5 continuous years",
+  },
+  {
+    feature: "Quota",
+    b: "None for EU/EFTA. 4,500 federal cap for non-EU in 2026",
+    c: "None",
+  },
+  {
+    feature: "Changing employer",
+    b: "EU/EFTA: free, tell the commune within 14 days. Non-EU: often tied for 24 to 36 months",
+    c: "Free. No labour-market approval",
+  },
+  {
+    feature: "Tax",
+    b: "Withholding tax, unless the spouse is Swiss or holds a C permit",
+    c: "Ordinary tax return. No tax at source",
+  },
+  {
+    feature: "Date to remember",
+    b: "Voluntary tax return by 31 March if gross pay is under CHF 120,000",
+    c: "Renew the biometric card every 5 years. The status does not expire",
+  },
+];
+
 export const PERMITS: Record<string, Permit> = {
   "b-permit-switzerland": {
     id: "b-permit-switzerland",
@@ -41,7 +90,84 @@ export const PERMITS: Record<string, Permit> = {
       cPermitPathway:
         "The permanent milestone is the C Permit (Niederlassungsbewilligung). EU-15 and EFTA citizens are eligible after 5 continuous years of residence. Non-EU citizens are eligible after 10 years of continuous residence, or after 5 years via the fast-track VINTA integration pathway (requiring certified B1 spoken / A2 written national language proficiency and civic integration).",
     },
+    directAnswer: {
+      lead:
+        "A Swiss B permit (Aufenthaltsbewilligung / autorisation de séjour) is the main residence permit for people who live in Switzerland. EU/EFTA citizens with a contract of 12 months or more receive it for 5 years. Non-EU/EFTA citizens receive a 1-year permit, renewable, inside a 2026 federal quota of 4,500. Holders pay withholding tax (Quellensteuer) unless they are married to a Swiss citizen or a C permit holder.",
+      facts: [
+        {
+          label: "Who it is for",
+          value: "People who live in Switzerland and, in the usual case, work here.",
+        },
+        {
+          label: "EU/EFTA term",
+          value: "5 years when the contract lasts at least 12 months, or is open-ended.",
+        },
+        {
+          label: "Non-EU/EFTA term",
+          value: "1 year, then renewable, inside the federal quota.",
+        },
+        {
+          label: "2026 non-EU quota",
+          value:
+            "4,500 B permits nationwide, allocated by canton. Unchanged from 2025 (Federal Council, 19 November 2025).",
+        },
+        {
+          label: "Changing jobs",
+          value:
+            "EU/EFTA: free, and you tell the commune within 14 days. Non-EU: often tied to the first employer for 24 to 36 months. A change needs cantonal labour-office approval.",
+        },
+        {
+          label: "Tax",
+          value:
+            "Withholding tax (Quellensteuer), unless you are married to a Swiss citizen or a C permit holder.",
+        },
+        {
+          label: "CHF 120,000",
+          value:
+            "At or above that gross salary, an ordinary tax return is mandatory. Below it, a voluntary return is possible until 31 March.",
+        },
+        {
+          label: "Family",
+          value:
+            "A spouse and children under 18 may join if housing and income are sufficient (Art. 42-44 AIG).",
+        },
+        {
+          label: "Path to a C permit",
+          value:
+            "5 continuous years for EU-15 and EFTA. 10 years for other nationalities, or 5 years on the VINTA fast track (B1 spoken / A2 written).",
+        },
+      ],
+      deadlines: [
+        {
+          label: "14 days",
+          value: "Notify the commune of an EU/EFTA job or address change.",
+        },
+        {
+          label: "31 March",
+          value: "File a voluntary ordinary tax return if gross pay is under CHF 120,000.",
+        },
+        {
+          label: "8 to 12 weeks before expiry",
+          value: "The commune sends the renewal form (Verfallsanzeige).",
+        },
+        {
+          label: "3 to 6 weeks",
+          value: "Typical processing once the renewal file is complete.",
+        },
+      ],
+    },
     faqs: [
+      B_VS_C_DIFFERENCE,
+      {
+        question: "How many non-EU B permits does Switzerland issue in 2026?",
+        answer:
+          "EU/EFTA citizens are exempt from the cap. For everyone else, the federal limit is 4,500 B permits in 2026, allocated by canton. The Federal Council left that cap unchanged from 2025 on 19 November 2025. It is separate from the 4,000 L-permit cap.",
+      },
+      {
+        question: "What are the important deadlines on a Swiss B permit?",
+        answer:
+          "Three dates matter. EU/EFTA holders tell the commune within 14 days of a job or address change. A voluntary ordinary tax return, if gross pay is under CHF 120,000, is filed by 31 March. The renewal form usually arrives 8 to 12 weeks before the card expires, and processing then takes about 3 to 6 weeks.",
+      },
       {
         question: "Can I change employers on a Swiss B permit?",
         answer:
@@ -228,7 +354,87 @@ export const PERMITS: Record<string, Permit> = {
       cPermitPathway:
         "Holder of a C permit may apply for Swiss citizenship (Ordentliche Einbürgerung) after meeting the federal 10-year residency requirement (with years between ages 8 and 18 counting double) and cantonal/communal stay requirements (typically 2 to 5 years in the same municipality).",
     },
+    directAnswer: {
+      lead:
+        "A Swiss C permit (Niederlassungsbewilligung / autorisation d'établissement) is permanent settlement. There is no quota and no employer tie, and tax is an ordinary return rather than withholding at source. EU-15 and EFTA citizens can qualify after 5 continuous years on a B permit. Other nationalities qualify after 10 years, or after 5 years on the VINTA fast track. Citizens of the United States and Canada are typically eligible after 5 years.",
+      facts: [
+        {
+          label: "What it is",
+          value: "Permanent settlement. The right to stay is not tied to a job.",
+        },
+        {
+          label: "EU-15 and EFTA",
+          value: "Eligible after 5 continuous years on a B permit.",
+        },
+        {
+          label: "USA and Canada",
+          value: "Typically eligible after 5 continuous years.",
+        },
+        {
+          label: "Other nationalities",
+          value: "After 10 continuous years, or after 5 years on the VINTA fast track.",
+        },
+        {
+          label: "VINTA language",
+          value:
+            "At least B1 spoken and A2 written in the canton's official language, plus a clean debt and criminal record and economic self-sufficiency.",
+        },
+        {
+          label: "Quota",
+          value: "None.",
+        },
+        {
+          label: "Work",
+          value: "Any employer, sector, company, or freelance activity. No labour-market approval.",
+        },
+        {
+          label: "Tax",
+          value: "Ordinary tax return, the same system as for Swiss citizens. No withholding tax at source.",
+        },
+        {
+          label: "Card",
+          value: "The status is indefinite. The biometric card is renewed every 5 years.",
+        },
+        {
+          label: "Time abroad",
+          value:
+            "The permit ends after 6 months abroad unless the canton approves a freeze of up to 4 years (Art. 61 AIG).",
+        },
+      ],
+      deadlines: [
+        {
+          label: "Every 5 years",
+          value:
+            "Renew the biometric card at the cantonal migration office. The settlement status itself does not expire.",
+        },
+        {
+          label: "6 months abroad",
+          value: "Without a freeze, the C permit expires if you stay away.",
+        },
+        {
+          label: "Up to 4 years",
+          value:
+            "A freeze (Aufrechterhaltung) can cover study, military service, or a temporary assignment abroad.",
+        },
+        {
+          label: "Citizenship",
+          value:
+            "A later step. Federal residence is 10 years (ages 8 to 18 count double), plus a cantonal and communal stay, often 2 to 5 years in the same municipality.",
+        },
+      ],
+    },
     faqs: [
+      B_VS_C_DIFFERENCE,
+      {
+        question: "Is there a quota for the Swiss C permit?",
+        answer:
+          "No. The C permit is not quota-capped. The 2026 caps of 4,500 B permits and 4,000 L permits apply to non-EU/EFTA admissions, not to settlement.",
+      },
+      {
+        question: "What language level is required for the 5-year C permit fast track?",
+        answer:
+          "The VINTA fast track, after 5 continuous years, expects at least B1 spoken and A2 written in the official language of the canton, together with a clean criminal record, a clean debt-enforcement extract, and economic self-sufficiency. Without that integration case, other nationalities are considered after 10 continuous years. EU-15, EFTA, and typically the United States and Canada follow the 5-year route.",
+      },
       {
         question: "When am I eligible for a C permit?",
         answer:

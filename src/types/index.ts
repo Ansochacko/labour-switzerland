@@ -18,6 +18,12 @@ export interface Permit {
   verificationDate: string; // '3 December 2026'
   verificationPeriod: string; // '2026'
   officialSourceUrl: string;
+  /** Quotable summary shown above the long guide. Present on the B and C pages. */
+  directAnswer?: {
+    lead: string;
+    facts: { label: string; value: string }[];
+    deadlines: { label: string; value: string }[];
+  };
   sections: {
     legalScope: string;
     thirdCountryRules: string;

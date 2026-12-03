@@ -43,6 +43,18 @@ npm run build
 npm run start
 ```
 
+### IndexNow
+
+The verification key is public. It is the text file in `public/` whose name and contents are the same key, served at `https://labourswitzerland.com/<key>.txt`. Nothing secret is required at build time.
+
+After a production deploy:
+
+```bash
+npm run indexnow
+```
+
+`npm run indexnow -- --dry-run` prints the JSON body and does not submit it. The default URL list is the live sitemap. `/llms.txt` is the plain-text summary for AI search engines.
+
 ---
 
 ## How to Add or Update Verified Records
@@ -107,6 +119,7 @@ npm run start
 
 - [ ] **Domain Verification:** Verify the `labourswitzerland.com` Domain property in [Google Search Console](https://search.google.com/search-console).
 - [ ] **Sitemap Submission:** Submit `https://labourswitzerland.com/sitemap.xml` in Search Console.
+- [ ] **IndexNow:** After deploy, run `npm run indexnow` so Bing and other IndexNow participants pick up changed URLs.
 - [ ] **Inspection & Indexing:** Request manual indexing for primary landing pages (`/`, `/permits`, `/calculator`, `/cantons`, `/wages`).
 - [ ] **Owner / Publisher Info:** Update the contact email in `src/app/contact/page.tsx` (`editorial@labourswitzerland.com`) to your active monitored mailbox.
 - [ ] **Privacy & Legal Check:** Verify that any future third-party cookies or scripts (e.g. AdSense, Cloudflare Web Analytics) are disclosed in `src/app/privacy/page.tsx`.

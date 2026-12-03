@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PERMITS, PERMIT_COMPARISON_MATRIX } from "@/data/permits";
+import { PERMITS } from "@/data/permits";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { SponsorSlot } from "@/components/SponsorSlot";
-import { buildPageMetadata } from "@/lib/seo";
+import { BvCTable, FactTable, RelatedGuides, type GuideLink } from "@/components/AnswerTables";
+import { CONTENT_UPDATED, SITE_URL, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 import {
   CheckCircle2,
   Clock,
@@ -20,6 +21,96 @@ interface Props {
     type: string;
   };
 }
+
+const FEATURED_PERMIT_COPY: Record<string, { title: string; description: string }> = {
+  "b-permit-switzerland": {
+    title: "B Permit Switzerland (2026): Rules, Tax and Path to C",
+    description:
+      "Swiss B permit in 2026: 5 years for EU/EFTA, 1 year renewable for non-EU workers under a 4,500 quota. Quellensteuer rules, the 31 March tax deadline, and the path to a C permit.",
+  },
+  "c-permit-switzerland": {
+    title: "C Permit Switzerland (2026): Eligibility and Settlement",
+    description:
+      "Swiss C permit eligibility: 5 years for EU-15 and EFTA, 10 years for other nationalities, or 5 years via VINTA. No quota, no employer tie, and no tax at source.",
+  },
+};
+
+const RELATED_GUIDES: Record<string, GuideLink[]> = {
+  "b-permit-switzerland": [
+    {
+      href: "/permits/c-permit-switzerland",
+      label: "C permit",
+      note: "5- and 10-year settlement rules, the VINTA language level, and ordinary tax.",
+    },
+    {
+      href: "/permits/l-permit-switzerland",
+      label: "L permit",
+      note: "Contracts under 12 months. A separate 2026 non-EU quota of 4,000.",
+    },
+    {
+      href: "/permits/g-permit-switzerland",
+      label: "G permit",
+      note: "Live abroad and commute. This route does not lead to a C permit.",
+    },
+    {
+      href: "/wages/minimum-wage-switzerland",
+      label: "Cantonal minimum wages",
+      note: "2026 hourly floors in the five cantons that set one.",
+    },
+    {
+      href: "/wages/13th-month-salary-switzerland",
+      label: "13th month salary",
+      note: "When the extra month is owed, and how December tax at source behaves.",
+    },
+    {
+      href: "/calculator",
+      label: "Gross pay calculator",
+      note: "Turn an annual offer into hourly, monthly, and 12- or 13-payment figures.",
+    },
+    {
+      href: "/cantons",
+      label: "26 cantons",
+      note: "Migration offices and withholding-tax authorities.",
+    },
+  ],
+  "c-permit-switzerland": [
+    {
+      href: "/permits/b-permit-switzerland",
+      label: "B permit",
+      note: "The residence permit most people hold during the years that lead to settlement.",
+    },
+    {
+      href: "/permits/l-permit-switzerland",
+      label: "L permit",
+      note: "Short-term stay. Those years generally do not count toward a C permit.",
+    },
+    {
+      href: "/permits/g-permit-switzerland",
+      label: "G permit",
+      note: "Cross-border commuters do not build residence time toward settlement.",
+    },
+    {
+      href: "/wages/minimum-wage-switzerland",
+      label: "Cantonal minimum wages",
+      note: "Statutory hourly floors still apply to the place of work.",
+    },
+    {
+      href: "/wages/13th-month-salary-switzerland",
+      label: "13th month salary",
+      note: "Contract rule for the extra month, distinct from a discretionary bonus.",
+    },
+    {
+      href: "/calculator",
+      label: "Gross pay calculator",
+      note: "Compare 12- and 13-payment versions of a gross salary.",
+    },
+    {
+      href: "/cantons",
+      label: "26 cantons",
+      note: "Where the biometric card is renewed, and where the tax return is filed.",
+    },
+  ],
+};
 
 export async function generateStaticParams() {
   return Object.keys(PERMITS).map((key) => ({
@@ -39,9 +130,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
+  const featured = FEATURED_PERMIT_COPY[permit.id];
+
   return buildPageMetadata({
-    title: `${permit.title} Explained: Rules, Tax & Rights`,
-    description: `${permit.title} (${permit.officialNameDe}) explained in plain English. Validity, employer mobility, Quellensteuer withholding tax, and C permit path.`,
+    title: featured?.title ?? `${permit.title} Explained: Rules, Tax & Rights`,
+    description:
+      featured?.description ??
+      `${permit.title} (${permit.officialNameDe}) explained in plain English. Validity, employer mobility, Quellensteuer withholding tax, and C permit path.`,
     path: `/permits/${permit.id}`,
     type: "article",
   });
@@ -97,25 +192,76 @@ export default function PermitDetailPage({ params }: Props) {
     );
   }
 
-  // FAQ Schema JSON-LD
-  const faqJsonLd = {
+  const pageUrl = `${SITE_URL}/permits/${permit.id}`;
+  const featured = FEATURED_PERMIT_COPY[permit.id];
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: permit.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        url: pageUrl,
+        mainEntity: permit.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
       },
-    })),
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: featured?.title ?? permit.title,
+        description: featured?.description ?? permit.shortSummary,
+        dateModified: CONTENT_UPDATED,
+        inLanguage: "en",
+        mainEntityOfPage: pageUrl,
+        isBasedOn: permit.officialSourceUrl,
+        author: {
+          "@type": "Organization",
+          name: "Labour Switzerland",
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Labour Switzerland",
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Permit Guides",
+            item: `${SITE_URL}/permits`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `${permit.code} Permit`,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
   };
+  const relatedGuides = RELATED_GUIDES[permit.id];
 
   return (
     <div className="w-full flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       {/* Top Independence Notice Banner */}
@@ -155,7 +301,9 @@ export default function PermitDetailPage({ params }: Props) {
               </div>
 
               <h1 className="text-3xl sm:text-4xl font-semibold text-primary tracking-tight">
-                {permit.title}{" "}
+                {permit.code === "B" || permit.code === "C"
+                  ? `${permit.code} Permit in Switzerland`
+                  : permit.title}{" "}
                 <span className="text-xl sm:text-2xl font-normal text-on-surface-variant block sm:inline">
                   ({permit.officialNameDe} / {permit.officialNameFr})
                 </span>
@@ -232,6 +380,49 @@ export default function PermitDetailPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {permit.directAnswer && (
+        <section
+          id="direct-answer"
+          aria-labelledby="direct-answer-heading"
+          className="w-full border-b border-outline-variant/60 bg-surface"
+        >
+          <div className="max-w-container mx-auto px-6 sm:px-8 py-8 flex flex-col gap-6">
+            <div className="flex flex-col gap-2 max-w-3xl">
+              <span className="font-mono text-xs uppercase tracking-wider text-secondary font-semibold">
+                Direct answer
+              </span>
+              <h2 id="direct-answer-heading" className="text-xl sm:text-2xl font-semibold text-primary">
+                {permit.code} permit at a glance
+              </h2>
+              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                {permit.directAnswer.lead}
+              </p>
+            </div>
+
+            <FactTable
+              caption={`${permit.code} permit eligibility, quota, tax, and settlement path`}
+              rows={permit.directAnswer.facts}
+            />
+
+            <div className="flex flex-col gap-3">
+              <h3 className="text-base font-semibold text-primary">B permit compared with C permit</h3>
+              <BvCTable emphasize={permit.code === "C" ? "c" : "b"} />
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <h3 className="text-base font-semibold text-primary">Key deadlines</h3>
+              <FactTable
+                caption={`Deadlines for the Swiss ${permit.code} permit`}
+                headers={["When", "What to do"]}
+                rows={permit.directAnswer.deadlines}
+              />
+            </div>
+
+            {relatedGuides && <RelatedGuides links={relatedGuides} />}
+          </div>
+        </section>
+      )}
 
       {/* Main Body Grid */}
       <div className="max-w-container mx-auto px-6 sm:px-8 py-12 w-full">
@@ -388,6 +579,32 @@ export default function PermitDetailPage({ params }: Props) {
                   </p>
                 </div>
               </div>
+              {permit.id === "b-permit-switzerland" && (
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  Settlement rules, the language level, and the card renewal are in the{" "}
+                  <Link href="/permits/c-permit-switzerland" className="text-primary font-semibold hover:underline">
+                    C permit guide
+                  </Link>
+                  . Wage floors for the place of work are in the{" "}
+                  <Link href="/wages/minimum-wage-switzerland" className="text-primary font-semibold hover:underline">
+                    2026 cantonal minimum wage table
+                  </Link>
+                  .
+                </p>
+              )}
+              {permit.id === "c-permit-switzerland" && (
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  The years that count are usually spent on a{" "}
+                  <Link href="/permits/b-permit-switzerland" className="text-primary font-semibold hover:underline">
+                    B permit
+                  </Link>
+                  . Withholding tax applies on that earlier permit, then stops once settlement is granted. Time on an{" "}
+                  <Link href="/permits/l-permit-switzerland" className="text-primary font-semibold hover:underline">
+                    L permit
+                  </Link>{" "}
+                  generally does not count.
+                </p>
+              )}
             </section>
 
             {/* Section 05: Special Transitions (Demonstrating verified data discipline) */}
@@ -469,6 +686,15 @@ export default function PermitDetailPage({ params }: Props) {
               </div>
 
               <nav className="flex flex-col gap-1 text-xs">
+                {permit.directAnswer && (
+                  <a
+                    href="#direct-answer"
+                    className="py-2 px-3 rounded hover:bg-surface-container transition-colors flex items-center justify-between text-primary font-medium"
+                  >
+                    <span>Direct answer</span>
+                    <span className="font-mono text-[11px] text-on-surface-muted">B / C</span>
+                  </a>
+                )}
                 <a
                   href="#legal-scope"
                   className="py-2 px-3 rounded hover:bg-surface-container transition-colors flex items-center justify-between text-primary font-medium"
@@ -526,6 +752,13 @@ export default function PermitDetailPage({ params }: Props) {
                   className="text-xs text-primary font-mono font-semibold hover:underline flex items-center justify-between pt-1"
                 >
                   <span>Explore all 26 cantons</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/wages/minimum-wage-switzerland"
+                  className="text-xs text-primary font-mono font-semibold hover:underline flex items-center justify-between"
+                >
+                  <span>2026 cantonal minimum wages</span>
                   <span>→</span>
                 </Link>
               </div>

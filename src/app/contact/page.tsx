@@ -1,15 +1,13 @@
-import { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Mail, AlertCircle, FileCheck } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Editorial Desk | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Contact Editorial Desk",
   description:
     "Contact the editorial research desk at Labour Switzerland for data corrections, methodology questions, or general inquiries.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/contact",
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

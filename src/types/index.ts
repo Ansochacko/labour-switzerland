@@ -8,15 +8,15 @@ export interface Permit {
   legalBasis: string; // 'Art. 33 AIG (SR 142.20)'
   statusType: string; // 'Long-Term Residence'
   validityCycle: string; // '5 yrs (EU/EFTA) / 1 yr renewable (Non-EU)'
-  quotas: string; // 'EU exempt / 4,500 Federal Non-EU limit (2025)'
+  quotas: string; // 'EU exempt / 4,500 Federal Non-EU limit (2026)'
   familyReunification: boolean;
   familyReunificationNotes: string;
   shortSummary: string;
   fullDescription: string;
   sourceAuthority: string; // 'SEM'
   sourceAuthorityFull: string; // 'State Secretariat for Migration'
-  verificationDate: string; // '18 January 2025'
-  verificationPeriod: string; // '2025/Q1'
+  verificationDate: string; // '3 December 2026'
+  verificationPeriod: string; // '2026'
   officialSourceUrl: string;
   sections: {
     legalScope: string;

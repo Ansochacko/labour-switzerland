@@ -1,18 +1,16 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES } from "@/data/wages";
 import { ArrowRight, ExternalLink, ShieldCheck, Scale, Banknote } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Swiss Wages & Salary Benchmarks by Industry | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Swiss Wages & Salary Benchmarks by Industry",
   description:
     "Swiss salary benchmarks based on FSO Earnings Structure Survey and Collective Labor Agreements (GAV/CCT). Tech, MEM engineering, finance, healthcare, and cantonal minimum wages.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/wages",
-  },
-};
+  path: "/wages",
+});
 
 export default function WagesPage() {
   return (

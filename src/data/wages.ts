@@ -17,8 +17,8 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
     sourceAuthority: "FSO / BFS",
     sourceSurvey: "Swiss Earnings Structure Survey (LSE / ESS)",
     legalBasis: "NOGA Sector 62 / BFS-Stat-2024",
-    referencePeriod: "2024–2026",
-    verificationDate: "15 January 2025",
+    referencePeriod: "BASELINE REVIEWED 2026",
+    verificationDate: "3 December 2026 · cited survey unchanged",
     summary:
       "Mid to Senior Software Engineers in major Swiss technology hubs earn a median base compensation of CHF 122,500/year. 13th-month salary structures are customary in Swiss firms, while multinational tech enterprises often provide 12 equal monthly installments with performance equity.",
     detailsHtml:
@@ -40,8 +40,8 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
     sourceAuthority: "SWISSMEM",
     sourceSurvey: "Industry Agreement & FSO Enterprise Register",
     legalBasis: "CLA Swiss MEM 2023–2028 / SR 220",
-    referencePeriod: "2023–2028",
-    verificationDate: "10 February 2025",
+    referencePeriod: "BASELINE REVIEWED 2026",
+    verificationDate: "3 December 2026 · cited agreement unchanged",
     summary:
       "Governed by the Swissmem Collective Bargaining Agreement (GAV MEM), senior precision engineers earn a median annual package of CHF 108,000, standardly divided over 13 monthly distributions.",
     detailsHtml:
@@ -63,8 +63,8 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
     sourceAuthority: "SBA / ASB",
     sourceSurvey: "Swiss Bankers Association Employment Standards & FSO",
     legalBasis: "Banking Labor Framework SBA / CO Art. 322",
-    referencePeriod: "2024–2025",
-    verificationDate: "15 January 2025",
+    referencePeriod: "BASELINE REVIEWED 2026",
+    verificationDate: "3 December 2026 · cited survey unchanged",
     summary:
       "Median fixed base compensation for financial analysts and risk controllers stands at CHF 130,000/year, complemented by discretionary variable components ranging between 8% and 22% of base pay.",
     detailsHtml:
@@ -86,8 +86,8 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
     sourceAuthority: "SBK / ASI",
     sourceSurvey: "Swiss Association of Nurses & H+ Hospital Tariff Registry",
     legalBasis: "CCT Santé 21 Vaud / Cantonal Civil Servant Scales",
-    referencePeriod: "2024–2025",
-    verificationDate: "20 January 2025",
+    referencePeriod: "BASELINE REVIEWED 2026",
+    verificationDate: "3 December 2026 · cited survey unchanged",
     summary:
       "Public hospital nurses in Switzerland earn a median base compensation of CHF 84,000/year (13-month distribution), supplemented by mandatory statutory allowances for night shifts and on-call service (+CHF 6–9/h).",
     detailsHtml:
@@ -99,51 +99,51 @@ export const CANTONAL_MINIMUM_WAGES = [
   {
     cantonCode: "GE",
     cantonName: "Genève (Geneva)",
-    hourlyChf: "CHF 24.32 / hour",
-    monthlyEstimate: "~CHF 4,426 / month (at 42 hrs/wk)",
+    hourlyChf: "CHF 24.59 / hour",
+    monthlyEstimate: "~CHF 4,475 / month (at 42 hrs/wk)",
     legalBasis: "Loi sur l'inspection et les relations du travail (LIRT)",
-    updated: "January 2025 indexation",
+    updated: "1 January 2026 indexation",
     notes:
-      "Highest statutory minimum wage in Switzerland, adjusted annually to the cantonal consumer price index (CPI). Applies across all private economic sectors with narrow agricultural exceptions.",
+      "Gross hourly minimum from 1 January 2026, indexed each year to the Geneva consumer price index. The canton has published CHF 24.73/hour for 2027. Narrow exceptions apply in agriculture and floriculture. Source: ge.ch, checked 3 December 2026.",
   },
   {
     cantonCode: "BS",
     cantonName: "Basel-Stadt",
-    hourlyChf: "CHF 21.70 / hour",
-    monthlyEstimate: "~CHF 3,950 / month",
+    hourlyChf: "CHF 22.20 / hour",
+    monthlyEstimate: "~CHF 4,040 / month (at 42 hrs/wk)",
     legalBasis: "Gesetz über den kantonalen Mindestlohn (BSG 812.100)",
-    updated: "January 2025 indexation",
+    updated: "1 January 2026 indexation",
     notes:
-      "Approved by popular referendum. Applies to all workers performing customary duties within the territory of Basel-Stadt, overriding conflicting lower collective agreements unless declared generally binding by the Federal Council.",
+      "Gross hourly minimum from 1 January 2026 (CHF 22.00 in 2025). Applies to work usually performed in Basel-Stadt, and does not apply in sectors covered by a generally binding collective agreement. Hourly pay adds statutory vacation pay and the 1 August supplement on top. Source: Canton Basel-Stadt FAQ, checked 3 December 2026.",
   },
   {
     cantonCode: "NE",
     cantonName: "Neuchâtel",
-    hourlyChf: "CHF 21.09 / hour",
-    monthlyEstimate: "~CHF 3,838 / month",
-    legalBasis: "Loi sur l'emploi et l'assurance-chômage (LEAC)",
-    updated: "2024 / 2025 cycle",
+    hourlyChf: "CHF 21.35 / hour",
+    monthlyEstimate: "~CHF 3,886 / month (at 42 hrs/wk)",
+    legalBasis: "Loi sur l'emploi (LEmpl) art. 32d",
+    updated: "2026 CPI indexation",
     notes:
-      "First canton in Switzerland to implement a statutory minimum wage after Federal Supreme Court validation. Indexed annually to cantonal inflation.",
+      "2026 rate after indexation to the August consumer-price index (CHF 21.31 in 2025). Agriculture, viticulture and horticulture: CHF 18.15/hour in 2026. Vacation and public-holiday supplements sit outside the base. Source: Neuchâtel employment-service memo for 2026, checked 3 December 2026.",
   },
   {
     cantonCode: "JU",
     cantonName: "Jura",
-    hourlyChf: "CHF 20.60 / hour",
-    monthlyEstimate: "~CHF 3,749 / month",
+    hourlyChf: "CHF 21.40 / hour",
+    monthlyEstimate: "~CHF 3,895 / month (at 42 hrs/wk)",
     legalBasis: "Loi cantonale sur le salaire minimum",
-    updated: "2024 / 2025 cycle",
+    updated: "Unchanged through 2026",
     notes:
-      "Enacted to combat cross-border wage dumping from neighboring French regions, guaranteeing a minimum floor for both resident and frontalier workers.",
+      "Gross hourly minimum of CHF 21.40, excluding vacation and public-holiday supplements, in force since 1 July 2024 and still the statutory rate in 2026. It does not apply where an extended collective agreement or a standard employment contract sets the wage. Source: République et Canton du Jura, checked 3 December 2026.",
   },
   {
     cantonCode: "TI",
     cantonName: "Ticino",
-    hourlyChf: "CHF 19.75 – 20.25 / hour",
-    monthlyEstimate: "~CHF 3,600 / month",
+    hourlyChf: "CHF 20.00 – 20.50 / hour",
+    monthlyEstimate: "~CHF 3,640 – 3,731 / month (at 42 hrs/wk)",
     legalBasis: "Legge sul salario minimo cantonale (LSM)",
-    updated: "2024 / 2025 cycle",
+    updated: "In force until 31 December 2026",
     notes:
-      "Sectorally differentiated minimum wage bands applied based on economic branch, enacted specifically to prevent downward pressure in border zones adjacent to Lombardy.",
+      "Sectoral gross hourly band set by the State Council decree of 11 December 2025. National CPI was unchanged from November 2024 to November 2025, so the CHF 20.00–20.50 band stays through 31 December 2026. The published band from 1 January 2027 is CHF 20.50–21.00/hour. Hourly pay must also include vacation and public-holiday supplements. Source: ti.ch, checked 3 December 2026.",
   },
 ];

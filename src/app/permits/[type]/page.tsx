@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PERMITS, PERMIT_COMPARISON_MATRIX } from "@/data/permits";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
+import { SponsorSlot } from "@/components/SponsorSlot";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   CheckCircle2,
   Clock,
@@ -29,26 +31,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const permit = PERMITS[params.type];
 
   if (!permit) {
-    return {
-      title: "Permit Category Under Review | Labour Switzerland",
+    return buildPageMetadata({
+      title: "Permit Category Under Review",
       description:
         "Editorial verification in progress for this Swiss permit category. Cross-referenced with guidelines from the State Secretariat for Migration (SEM).",
-    };
+      path: `/permits/${params.type}`,
+    });
   }
 
-  return {
-    title: `${permit.title} Explained: Rules, Tax & Rights | Labour Switzerland`,
+  return buildPageMetadata({
+    title: `${permit.title} Explained: Rules, Tax & Rights`,
     description: `${permit.title} (${permit.officialNameDe}) explained in plain English. Validity, employer mobility, Quellensteuer withholding tax, and C permit path.`,
-    alternates: {
-      canonical: `https://labourswitzerland.com/permits/${permit.id}`,
-    },
-    openGraph: {
-      title: `${permit.title} Explained | Labour Switzerland`,
-      description: permit.shortSummary,
-      url: `https://labourswitzerland.com/permits/${permit.id}`,
-      type: "article",
-    },
-  };
+    path: `/permits/${permit.id}`,
+    type: "article",
+  });
 }
 
 export default function PermitDetailPage({ params }: Props) {
@@ -242,6 +238,7 @@ export default function PermitDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Main Content Column (8 cols) */}
           <div className="lg:col-span-8 flex flex-col gap-14">
+            <SponsorSlot placement="permit" />
             {/* Section 01: Legal Foundation */}
             <section id="legal-scope" className="flex flex-col gap-6">
               <div className="flex items-center justify-between pb-2 bg-surface-container-high/40 p-3 rounded">

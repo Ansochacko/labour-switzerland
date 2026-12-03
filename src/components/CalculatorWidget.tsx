@@ -342,7 +342,7 @@ export function CalculatorWidget() {
               Contractual Conversion
             </span>
             <span className="font-mono text-[11px] px-2 py-0.5 bg-surface-container text-on-surface-variant rounded">
-              Q1 2025 Standard
+              2026 Guide
             </span>
           </div>
 
@@ -520,8 +520,8 @@ export function CalculatorWidget() {
           authority="SECO / BFS"
           authorityFull="Labor Standards & Wage Statistics"
           legalBasis="SR 822.11 / CO Art. 322"
-          verificationPeriod="VERIFIED FOR 2025"
-          verificationDate="Reviewed Jan 2025 · Editorial Team"
+          verificationPeriod="VERIFIED FOR 2026"
+          verificationDate="Reviewed 3 December 2026 · Editorial Team"
           officialUrl="https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/en"
           sourceLabel="Labor Standards Framework"
         />

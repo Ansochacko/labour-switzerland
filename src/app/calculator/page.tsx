@@ -1,17 +1,16 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { CalculatorWidget } from "@/components/CalculatorWidget";
+import { SponsorSlot } from "@/components/SponsorSlot";
 import { ExternalLink, ShieldAlert } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gross Pay Calculator Switzerland (Hourly, Monthly, 13th) | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Gross Pay Calculator Switzerland (Hourly, Monthly, 13th)",
   description:
     "Free gross pay and hourly wage converter for Swiss employment contracts. Calculate 12 vs 13 month distributions, vacation pay allowance, and review standard payroll deductions.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/calculator",
-  },
-};
+  path: "/calculator",
+});
 
 export default function CalculatorPage() {
   return (
@@ -92,6 +91,7 @@ export default function CalculatorPage() {
 
       {/* Main Interactive Engine */}
       <div className="max-w-container mx-auto px-6 py-12 w-full">
+        <SponsorSlot placement="calculator" />
         <CalculatorWidget />
       </div>
     </div>

@@ -1,16 +1,14 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { ShieldCheck, ArrowRight } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Labour Switzerland | Independent Information Guide",
+export const metadata = buildPageMetadata({
+  title: "About the Independent Information Guide",
   description:
     "Learn about Labour Switzerland's mission: delivering plain-English, permit-first guidance on residence permits, tax at source, and wage baselines in Switzerland.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

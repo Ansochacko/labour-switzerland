@@ -1,14 +1,12 @@
-import { Metadata } from "next";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy & Data Ethics | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Privacy Policy & Data Ethics",
   description:
-    "Labour Switzerland's privacy policy: strict adherence to the revised Swiss Data Protection Act (revDSG / FADP). Zero tracking cookies, privacy by design.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/privacy",
-  },
-};
+    "Labour Switzerland's privacy policy under the revised Swiss Data Protection Act (revDSG / FADP). Cookieless page measurement, no advertising cookies.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -39,9 +37,9 @@ export default function PrivacyPage() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-base font-semibold text-primary">2. No Surveillance Tracking Cookies</h2>
+          <h2 className="text-base font-semibold text-primary">2. No Advertising Cookies</h2>
           <p>
-            We do not use invasive third-party behavioral profiling trackers. We do not sell user data to credit bureaus, advertisers, or recruitment agencies.
+            We do not use advertising cookies or cross-site behavioral profiles, and we do not sell user data to credit bureaus, advertisers, or recruitment agencies. Page views are counted with Vercel Web Analytics, which does not set a tracking cookie. Calculator inputs stay in your browser and are not part of that page-view measurement.
           </p>
         </div>
 

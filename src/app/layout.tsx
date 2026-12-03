@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { OG_IMAGE } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -53,12 +55,14 @@ export const metadata: Metadata = {
     title: "Labour Switzerland — Swiss Residence Permits, Wages & Tax Rights",
     description:
       "Plain-English guide to Swiss work permits (B, L, G, C), withholding tax (Quellensteuer), and benchmark wages. Sourced from SEM guidelines and FSO data.",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Labour Switzerland — Swiss Residence Permits, Wages & Tax Rights",
     description:
       "Plain-English guide to Swiss work permits (B, L, G, C), withholding tax (Quellensteuer), and benchmark wages. Sourced from SEM guidelines and FSO data.",
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -126,6 +130,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1 pt-16">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

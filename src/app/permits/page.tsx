@@ -1,17 +1,15 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PERMITS, PERMIT_COMPARISON_MATRIX } from "@/data/permits";
 import { ArrowRight, Info } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Swiss Work Permits Explained (B, L, G, C) | Labour Switzerland",
+export const metadata = buildPageMetadata({
+  title: "Swiss Work Permits Explained (B, L, G, C)",
   description:
     "Plain-English guide to Swiss residence and work permits. Understand B, L, G, and C permits, EU vs non-EU rules, quotas, and withholding tax at source.",
-  alternates: {
-    canonical: "https://labourswitzerland.com/permits",
-  },
-};
+  path: "/permits",
+});
 
 export default function PermitsHubPage() {
   const permitList = Object.values(PERMITS);

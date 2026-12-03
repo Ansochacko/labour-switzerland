@@ -11,7 +11,7 @@ export const PERMITS: Record<string, Permit> = {
     legalBasis: "SR 142.20 · Art. 33 AIG / OASA Art. 19-24",
     statusType: "Long-Term Residence",
     validityCycle: "5 Years (EU/EFTA) / 1 Year Renewable (Non-EU)",
-    quotas: "EU Exempt / 4,500 Federal Non-EU Quota Cap (2025)",
+    quotas: "EU Exempt / 4,500 Federal Non-EU Quota Cap (2026)",
     familyReunification: true,
     familyReunificationNotes: "Stipulated under Art. 42-44 AIG (spouse and children under 18)",
     shortSummary:
@@ -20,14 +20,14 @@ export const PERMITS: Record<string, Permit> = {
       "The Swiss Residence Permit (Class B) constitutes the primary legal authorization for individuals residing continuously within the Confederation while maintaining their primary fiscal and municipal residence inside a Swiss commune. It grants holder status under the Federal Act on Foreign Nationals and Integration (FNIA / AIG).",
     sourceAuthority: "SEM",
     sourceAuthorityFull: "State Secretariat for Migration (Staatssekretariat für Migration)",
-    verificationDate: "18 January 2025",
-    verificationPeriod: "2025/Q1",
+    verificationDate: "3 December 2026",
+    verificationPeriod: "2026",
     officialSourceUrl: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html",
     sections: {
       legalScope:
         "The B permit constitutes an individual residence authorization based on Art. 33 AIG. For citizens belonging to EU/EFTA member states holding an employment contract of at least one calendar year (or indefinite duration), issuance is governed by reciprocal treaty rights under the Agreement on the Free Movement of Persons (AFMP), conferring a five-year grant period.",
       thirdCountryRules:
-        "Third-country applicants (non-EU/EFTA) are treated under strict sovereign admissions criteria under Art. 20–23 AIG. Initial grants are capped by federal annual quotas (4,500 B permits nationwide in 2025), allocated by canton, issued on a renewable 12-month cadence, and require proof that no equivalent domestic or EU/EFTA resident applicant was available in the Swiss workforce (Inländervorrang).",
+        "Third-country applicants (non-EU/EFTA) are treated under strict sovereign admissions criteria under Art. 20–23 AIG. Initial grants are capped by federal annual quotas (4,500 B permits nationwide in 2026), allocated by canton, issued on a renewable 12-month cadence, and require proof that no equivalent domestic or EU/EFTA resident applicant was available in the Swiss workforce (Inländervorrang). The Federal Council left this cap unchanged from 2025 on 19 November 2025 (ASEO / VZAE, in force 1 January 2026).",
       employmentMobility:
         "EU/EFTA citizens possess unconditional occupational and geographic mobility across all 26 cantons under the AFMP. Changing employers or cantons requires solely administrative notification to the local residents registry (Einwohnerkontrolle / Contrôle des habitants) within 14 calendar days. Third-country nationals, however, often face permit ties to their initial sponsoring employer during their first 24 to 36 months; changing jobs requires cantonal labor office approval (e.g. AWA) to confirm continued salary compliance.",
       thirteenthMonth:
@@ -80,7 +80,7 @@ export const PERMITS: Record<string, Permit> = {
     legalBasis: "SR 142.20 · Art. 32 AIG",
     statusType: "Short-Term Residence",
     validityCycle: "Up to 364 Days (Equal to Contract Length)",
-    quotas: "Federal Quota Cap (4,000 Non-EU limit in 2025)",
+    quotas: "Federal Quota Cap (4,000 Non-EU limit in 2026)",
     familyReunification: true,
     familyReunificationNotes: "Possible under strict cantonal review if contract duration exceeds 6 months",
     shortSummary:
@@ -89,14 +89,14 @@ export const PERMITS: Record<string, Permit> = {
       "The Short-Term Residence Permit (Class L) is intended for foreign nationals residing temporarily in Switzerland for a specific purpose—typically fixed-term employment, project secondments, or postgraduate internships lasting up to one year.",
     sourceAuthority: "SEM",
     sourceAuthorityFull: "State Secretariat for Migration",
-    verificationDate: "18 January 2025",
-    verificationPeriod: "2025/Q1",
+    verificationDate: "3 December 2026",
+    verificationPeriod: "2026",
     officialSourceUrl: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html",
     sections: {
       legalScope:
         "Art. 32 AIG governs the L permit. For EU/EFTA nationals with an employment contract between 3 and 12 months, the permit is granted automatically for the contract term. For assignments under 90 days per calendar year, EU citizens can use the online notification procedure (Meldeverfahren) instead of an L permit.",
       thirdCountryRules:
-        "For third-country nationals, L permits are strictly quota-controlled (4,000 permits allocated nationally for 2025). The employer must demonstrate that no domestic or EU/EFTA worker could fill the role, and salary must meet prevailing cantonal wage standards.",
+        "For third-country nationals, L permits are strictly quota-controlled (4,000 permits allocated nationally for 2026). The employer must demonstrate that no domestic or EU/EFTA worker could fill the role, and salary must meet prevailing cantonal wage standards. The Federal Council left this cap unchanged from 2025 on 19 November 2025 (ASEO / VZAE, in force 1 January 2026).",
       employmentMobility:
         "The L permit is strictly tied to the designated employer and employment contract. Switching employers usually requires departing Switzerland and having a new employer file a fresh application, subject to cantonal approval and quota availability.",
       thirteenthMonth:
@@ -148,8 +148,8 @@ export const PERMITS: Record<string, Permit> = {
       "The Cross-Border Commuter Permit (Class G) authorizes citizens of EU/EFTA member states to take up employment in Switzerland while maintaining their primary fiscal and personal domicile in a neighbouring European country (France, Germany, Italy, Austria, or Liechtenstein).",
     sourceAuthority: "SEM",
     sourceAuthorityFull: "State Secretariat for Migration",
-    verificationDate: "18 January 2025",
-    verificationPeriod: "2025/Q1",
+    verificationDate: "3 December 2026",
+    verificationPeriod: "2026",
     officialSourceUrl: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html",
     sections: {
       legalScope:
@@ -207,8 +207,8 @@ export const PERMITS: Record<string, Permit> = {
       "The Settlement Permit (Class C) grants permanent residency in the Swiss Confederation. It is issued for an indefinite duration, freeing the holder from employment restrictions, quotas, and automatic withholding tax at source.",
     sourceAuthority: "SEM",
     sourceAuthorityFull: "State Secretariat for Migration",
-    verificationDate: "18 January 2025",
-    verificationPeriod: "2025/Q1",
+    verificationDate: "3 December 2026",
+    verificationPeriod: "2026",
     officialSourceUrl: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html",
     sections: {
       legalScope:

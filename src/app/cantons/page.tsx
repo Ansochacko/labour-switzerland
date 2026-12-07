@@ -297,7 +297,7 @@ export default function CantonsPage() {
                 <div className="flex flex-col gap-1.5 pt-2 text-xs">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />
-                    <span>Cantonal minimum wages (GE CHF 24.32/h)</span>
+                    <span>Cantonal minimum wages (Geneva CHF 24.59/h in 2026)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-secondary shrink-0" />

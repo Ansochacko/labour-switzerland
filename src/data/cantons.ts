@@ -71,7 +71,7 @@ export const CANTONS: Canton[] = [
     migrationAuthority: "Bevölkerungsdienste & Migration",
     profileCategory: "urban",
     hasCantonalMinWage: true,
-    minWageNote: "CHF 21.70 / hour statutory minimum wage across all sectors.",
+    minWageNote: "CHF 22.20 / hour from 1 January 2026. Does not apply where a generally binding collective agreement sets the wage.",
     withholdingTaxNote: "Statutory minimum wage in force. High proportion of cross-border commuters (G permits).",
   },
   {
@@ -96,7 +96,7 @@ export const CANTONS: Canton[] = [
     migrationAuthority: "Office cantonal de la population (OCPM)",
     profileCategory: "romandie",
     hasCantonalMinWage: true,
-    minWageNote: "CHF 24.32 / hour (highest in Switzerland, indexed annually to CPI).",
+    minWageNote: "CHF 24.59 / hour from 1 January 2026, indexed each year to the Geneva consumer price index.",
     withholdingTaxNote: "Highest statutory minimum wage in Switzerland. Extensive frontalier withholding tax treaties.",
   },
   {
@@ -133,7 +133,7 @@ export const CANTONS: Canton[] = [
     migrationAuthority: "Service de la population et des migrations",
     profileCategory: "romandie",
     hasCantonalMinWage: true,
-    minWageNote: "CHF 20.60 / hour statutory cantonal minimum wage.",
+    minWageNote: "CHF 21.40 / hour, in force since 1 July 2024 and still the 2026 rate. Vacation and public-holiday pay sit outside the base.",
     withholdingTaxNote: "Statutory minimum wage in force to prevent wage dumping in the Jura border region.",
   },
   {
@@ -158,7 +158,7 @@ export const CANTONS: Canton[] = [
     migrationAuthority: "Service des migrations (SMIG)",
     profileCategory: "romandie",
     hasCantonalMinWage: true,
-    minWageNote: "CHF 21.09 / hour statutory cantonal minimum wage.",
+    minWageNote: "CHF 21.35 / hour in 2026 after the August consumer-price index. Agriculture, viticulture and horticulture: CHF 18.15.",
     withholdingTaxNote: "Pioneer in statutory minimum wage legislation in Switzerland.",
   },
   {
@@ -255,7 +255,7 @@ export const CANTONS: Canton[] = [
     migrationAuthority: "Sezione della popolazione",
     profileCategory: "other",
     hasCantonalMinWage: true,
-    minWageNote: "CHF 19.75 – 20.25 / hour sector-differentiated minimum wage.",
+    minWageNote: "CHF 20.00–20.50 / hour through 31 December 2026. The published band from 1 January 2027 is CHF 20.50–21.00.",
     withholdingTaxNote: "Switzerland-Italy cross-border commuter tax treaty in force since 2024.",
   },
   {

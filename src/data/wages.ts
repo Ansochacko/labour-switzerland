@@ -1,5 +1,7 @@
 import { WageBenchmark } from "@/types";
 
+export { OCCUPATION_WAGES, getOccupationWage } from "@/data/occupations";
+
 export const WAGE_BENCHMARKS: WageBenchmark[] = [
   {
     slug: "software-engineer-salary-switzerland",

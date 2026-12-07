@@ -163,7 +163,7 @@ export function CalculatorWidget() {
               {mode === "hourly"
                 ? "Typical Swiss median hourly wage spans CHF 38.00 – CHF 65.00 depending on industry."
                 : mode === "monthly"
-                ? "Swiss median national monthly gross is CHF 6,788 (FSO Earnings Structure Survey)."
+                ? "Swiss median national monthly gross was CHF 7,024 in 2024 (FSO Earnings Structure Survey, first results 25 November 2025)."
                 : "Standard annual gross packages in Switzerland commonly range between CHF 75,000 and CHF 160,000."}
             </p>
           </div>

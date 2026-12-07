@@ -72,6 +72,26 @@ export function Footer() {
                 <span className="font-mono text-[11px] text-on-surface-muted">Art. 34 FNIA</span>
               </li>
               <li>
+                <Link href="/wages" className="hover:text-primary transition-colors">
+                  Salary by occupation
+                </Link>
+              </li>
+              <li>
+                <Link href="/wages/cook-salary-switzerland" className="hover:text-primary transition-colors">
+                  Cook salary (L-GAV)
+                </Link>
+              </li>
+              <li>
+                <Link href="/wages/cleaner-salary-switzerland" className="hover:text-primary transition-colors">
+                  Cleaner salary
+                </Link>
+              </li>
+              <li>
+                <Link href="/wages/construction-worker-salary-switzerland" className="hover:text-primary transition-colors">
+                  Construction salary (LMV)
+                </Link>
+              </li>
+              <li>
                 <Link href="/wages/minimum-wage-switzerland" className="hover:text-primary transition-colors">
                   Cantonal Minimum Wage Rules
                 </Link>

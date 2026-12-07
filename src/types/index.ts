@@ -62,6 +62,44 @@ export interface WageBenchmark {
   detailsHtml?: string;
 }
 
+/** Collective-agreement occupation page. Figures are copied from the cited source, not estimated. */
+export interface OccupationWage {
+  slug: string;
+  name: string;
+  germanName: string;
+  frenchName: string;
+  agreementShort: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  eyebrow: string;
+  /** One line for the wages hub. */
+  lead: string;
+  intro: string;
+  keyRules: string[];
+  scale: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+    notes: string[];
+  } | null;
+  /** Shown when no generally binding national minimum exists. */
+  absentMinimum: string | null;
+  thirteenth: string;
+  statistics: string[];
+  statFigures: { label: string; value: string; note: string }[];
+  supplements: string;
+  cantonExtra: string;
+  faqs: { question: string; answer: string }[];
+  relatedSlugs: string[];
+  extraLinks?: { href: string; label: string; note: string }[];
+  sources: { label: string; url: string }[];
+  authority: string;
+  authorityFull: string;
+  legalBasis: string;
+  officialUrl: string;
+}
+
 export interface Canton {
   code: string; // 'ZH'
   name: string; // 'Zürich'

@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { PERMITS } from "@/data/permits";
-import { WAGE_BENCHMARKS } from "@/data/wages";
+import { OCCUPATION_WAGES, WAGE_BENCHMARKS } from "@/data/wages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://labourswitzerland.com";
@@ -104,5 +104,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...permitRoutes, ...wageRoutes];
+  const occupationChecked = new Date("2026-12-07");
+  const occupationRoutes: MetadataRoute.Sitemap = OCCUPATION_WAGES.map((item) => ({
+    url: `${baseUrl}/wages/${item.slug}`,
+    lastModified: occupationChecked,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...permitRoutes, ...wageRoutes, ...occupationRoutes];
 }

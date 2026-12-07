@@ -1,5 +1,5 @@
 import { PERMITS } from "@/data/permits";
-import { CANTONAL_MINIMUM_WAGES, WAGE_BENCHMARKS } from "@/data/wages";
+import { CANTONAL_MINIMUM_WAGES, OCCUPATION_WAGES, WAGE_BENCHMARKS } from "@/data/wages";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 function chf(amount: number): string {
@@ -24,6 +24,11 @@ export function buildLlmsTxt(): string {
   const wageLines = CANTONAL_MINIMUM_WAGES.map(
     (canton) => `${canton.cantonName}: ${canton.hourlyChf} (${canton.updated})`
   ).join("; ");
+
+  const occupationLines = OCCUPATION_WAGES.map(
+    (item) =>
+      `- [${item.name} (${item.germanName})](${page(`/wages/${item.slug}`)}): ${item.lead}. Agreement: ${item.agreementShort}. ${item.metaDescription}`
+  ).join("\n");
 
   const salaryLines = WAGE_BENCHMARKS.map(
     (item) =>
@@ -51,7 +56,13 @@ ${SITE_NAME} explains residence and work authorisations under the Federal Act on
 Switzerland has no federal minimum wage. A 2014 referendum rejected a proposed federal floor of CHF 22 per hour. Five cantons set a statutory gross hourly floor. Monthly amounts on the site are an illustration at 42 hours a week (182 hours), not a cantonal payroll formula. Vacation and public-holiday supplements are often paid on top.
 
 - [Minimum wage in Switzerland](${page("/wages/minimum-wage-switzerland")}): ${wageLines}. The other 21 cantons, including Zurich, Bern, Zug, and Vaud, have no statutory minimum. They use collective employment agreements (GAV/CCT) or standard employment contracts (NAV/CTT).
-- [Wages hub](${page("/wages")}): Sector benchmarks and the five cantonal floors.
+- [Wages hub](${page("/wages")}): Occupation minima for 2026, sector benchmarks, and the five cantonal floors.
+
+## Occupation minimum wages (2026)
+
+These pages copy generally binding collective-agreement minima, or say that a national minimum is not set. They are not average salaries. Checked 7 December 2026.
+
+${occupationLines}
 
 ## Salary benchmarks
 

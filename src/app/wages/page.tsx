@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
-import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES } from "@/data/wages";
+import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES, OCCUPATION_WAGES } from "@/data/wages";
 import { ArrowRight, ExternalLink, ShieldCheck, Scale, Banknote } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Swiss Wages & Salary Benchmarks by Industry",
+  title: "Salary in Switzerland by Occupation (2026 Minimum Wages)",
   description:
-    "Swiss salary benchmarks based on FSO Earnings Structure Survey and Collective Labor Agreements (GAV/CCT). Tech, MEM engineering, finance, healthcare, and cantonal minimum wages.",
+    "Swiss minimum wages by job for 2026: hospitality L-GAV, cleaning, construction LMV, electrician and security rates, plus jobs with no national floor. Cantonal minimums for Geneva, Neuchâtel, Jura, Ticino and Basel-Stadt.",
   path: "/wages",
 });
 
@@ -44,10 +44,10 @@ export default function WagesPage() {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-semibold text-primary tracking-tight">
-                Swiss Wage Benchmarks &amp; Sector Guidelines
+                Salary in Switzerland by Occupation
               </h1>
               <p className="text-base text-on-surface-variant max-w-3xl leading-relaxed">
-                Switzerland has no nationwide minimum wage, except in five cantons (Geneva, Neuchâtel, Jura, Ticino, Basel-Stadt). Compensation is determined by market benchmarks, Collective Employment Agreements (GAV/CCT), and standard cantonal salary thresholds.
+                Swiss minimum wages by job for 2026. Hospitality, cleaning, construction, electrical installation and security have generally binding agreements. Warehouse, retail, truck driving and care assistants do not. Five cantons (Geneva, Neuchâtel, Jura, Ticino, Basel-Stadt) also set a statutory hourly floor. There is no federal minimum wage.
               </p>
             </div>
 
@@ -118,6 +118,40 @@ export default function WagesPage() {
                 <span>↗</span>
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full px-6 py-8 bg-surface">
+        <div className="max-w-container mx-auto flex flex-col gap-6">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-secondary font-semibold">
+              Collective agreements and gaps
+            </span>
+            <h2 className="text-2xl font-semibold text-primary mt-1">
+              Minimum wages by job, 2026
+            </h2>
+            <p className="text-sm text-on-surface-variant max-w-3xl mt-2 leading-relaxed">
+              Each page copies the published minimum and names the agreement, or says the national minimum is not set. Survey medians are labelled separately and are not legal floors.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {OCCUPATION_WAGES.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/wages/${item.slug}`}
+                className="bg-surface-container-lowest rounded border border-outline-variant/60 p-4 flex flex-col gap-1 hover:shadow-md transition-shadow"
+              >
+                <span className="font-mono text-[11px] uppercase tracking-wider text-secondary font-semibold">
+                  {item.agreementShort}
+                </span>
+                <span className="text-base font-semibold text-primary">
+                  {item.name}{" "}
+                  <span className="font-normal text-on-surface-variant">({item.germanName})</span>
+                </span>
+                <span className="text-xs text-on-surface-variant leading-relaxed">{item.lead}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

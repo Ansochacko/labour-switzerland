@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TrustCard } from "@/components/TrustCard";
 import { ArrowRight, Calculator, ShieldCheck, Info } from "lucide-react";
+import { CANTONAL_MINIMUM_WAGES, OCCUPATION_WAGES } from "@/data/wages";
 
 export default function HomePage() {
   return (
@@ -91,13 +92,13 @@ export default function HomePage() {
                     <span className="font-mono font-semibold text-secondary">5 Cantons Enacted</span>
                   </div>
                   <div className="flex justify-between items-baseline">
-                    <span className="text-on-surface-variant">National Median Wage:</span>
-                    <span className="font-mono font-semibold text-primary">CHF 6,788 / mo</span>
+                    <span className="text-on-surface-variant">National median (FSO 2024):</span>
+                    <span className="font-mono font-semibold text-primary">CHF 7,024 / mo</span>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-surface-container flex items-center justify-between font-mono text-[11px] text-on-surface-muted">
-                  <span>Source: SEM · Federal Council, 19 Nov 2025 (2026 caps unchanged)</span>
+                  <span>Permits: SEM, Federal Council, 19 Nov 2025. Median: FSO LSE 2024.</span>
                 </div>
               </div>
             </div>
@@ -306,9 +307,9 @@ export default function HomePage() {
                     CHF
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-on-surface">CHF 6,788 / month</h4>
+                    <h4 className="text-sm font-semibold text-on-surface">CHF 7,024 / month</h4>
                     <p className="text-xs text-on-surface-variant">
-                      National median Swiss gross salary across all economic sectors (FSO Swiss Earnings Structure Survey).
+                      National median gross wage for a full-time job in 2024 (FSO Earnings Structure Survey, first results 25 November 2025). The 2022 median was CHF 6,788.
                     </p>
                   </div>
                 </div>
@@ -332,7 +333,7 @@ export default function HomePage() {
                   <div>
                     <h4 className="text-sm font-semibold text-on-surface">Cantonal Minimum Wages</h4>
                     <p className="text-xs text-on-surface-variant">
-                      Statutory minimum floors enacted in 5 cantons: Geneva (~CHF 24.32/h), Basel-Stadt (CHF 21.70/h), Neuchâtel, Jura, and Ticino.
+                      Statutory hourly floors in 5 cantons, 2026: {CANTONAL_MINIMUM_WAGES.map((canton) => `${canton.cantonName} (${canton.hourlyChf})`).join("; ")}.
                     </p>
                   </div>
                 </div>
@@ -350,9 +351,26 @@ export default function HomePage() {
                   href="/wages"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-surface-container-lowest text-primary font-mono text-xs uppercase tracking-wider rounded border border-outline-variant hover:bg-surface-container-high transition-all shadow-sm font-semibold"
                 >
-                  <span>Explore Benchmarks</span>
+                  <span>Salaries by occupation</span>
                 </Link>
               </div>
+              <nav aria-label="Occupation salaries" className="flex flex-col gap-2">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-muted">
+                  2026 occupation pages
+                </span>
+                <ul className="flex flex-wrap gap-2">
+                  {OCCUPATION_WAGES.map((item) => (
+                    <li key={item.slug}>
+                      <Link
+                        href={`/wages/${item.slug}`}
+                        className="inline-flex px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest text-xs text-primary font-semibold hover:bg-surface-container-high"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
 
             {/* Right Column: Wage Benchmark & Source Card */}

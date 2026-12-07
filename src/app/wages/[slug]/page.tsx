@@ -7,7 +7,10 @@ import {
   CANTONAL_MINIMUM_WAGES,
   MINIMUM_WAGE_MILESTONES,
   getMinimumWageFaqs,
+  getOccupationWage,
+  OCCUPATION_WAGES,
 } from "@/data/wages";
+import { OccupationWagePage } from "@/components/OccupationWagePage";
 import { ColumnTable, FactTable, RelatedGuides, type GuideLink } from "@/components/AnswerTables";
 import { ArrowRight, Clock } from "lucide-react";
 import { CONTENT_UPDATED, SITE_URL, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -82,8 +85,10 @@ interface Props {
 
 export async function generateStaticParams() {
   const benchmarkSlugs = WAGE_BENCHMARKS.map((b) => ({ slug: b.slug }));
+  const occupationSlugs = OCCUPATION_WAGES.map((item) => ({ slug: item.slug }));
   return [
     ...benchmarkSlugs,
+    ...occupationSlugs,
     { slug: "minimum-wage-switzerland" },
     { slug: "13th-month-salary-switzerland" },
   ];
@@ -105,6 +110,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description:
         "Understand how the 13th month salary (13. Monatslohn / 13e salaire) works under Swiss employment law (CO Art. 322d). Pro-rata rules, tax at source, and contract customs.",
       path: "/wages/13th-month-salary-switzerland",
+      type: "article",
+    });
+  }
+
+  const occupation = getOccupationWage(params.slug);
+  if (occupation) {
+    return buildPageMetadata({
+      title: occupation.metaTitle,
+      description: occupation.metaDescription,
+      path: `/wages/${occupation.slug}`,
       type: "article",
     });
   }
@@ -449,6 +464,11 @@ export default function WageDetailPage({ params }: Props) {
         />
       </div>
     );
+  }
+
+  const occupation = getOccupationWage(params.slug);
+  if (occupation) {
+    return <OccupationWagePage occupation={occupation} />;
   }
 
   // OCCUPATION BENCHMARK

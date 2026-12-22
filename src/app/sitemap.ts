@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { PERMITS } from "@/data/permits";
 import { WAGE_BENCHMARKS } from "@/data/wages";
+import { ESS, INDUSTRY_SALARIES } from "@/data/earnings-survey";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://labourswitzerland.com";
@@ -104,5 +105,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...permitRoutes, ...wageRoutes];
+  // Federal Statistical Office survey pages
+  const surveyModified = new Date(ESS.checkedIso);
+  const surveyRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/wages/median-salary-switzerland`,
+      lastModified: surveyModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...INDUSTRY_SALARIES.map((item) => ({
+      url: `${baseUrl}/wages/industry/${item.slug}`,
+      lastModified: surveyModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...staticRoutes, ...permitRoutes, ...wageRoutes, ...surveyRoutes];
 }

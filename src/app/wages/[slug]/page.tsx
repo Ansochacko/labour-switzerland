@@ -54,6 +54,11 @@ const MINIMUM_WAGE_RELATED: GuideLink[] = [
     label: "Salary benchmarks",
     note: "Published medians for tech, engineering, finance, and nursing.",
   },
+  {
+    href: "/wages/median-salary-switzerland",
+    label: "Median salary in Switzerland",
+    note: "The national median by industry, region, permit and education.",
+  },
 ];
 
 function minimumWageDescription(): string {
@@ -112,6 +117,11 @@ function benchmarkRelated(current: WageBenchmark): GuideLink[] {
       href: "/permits/b-permit-switzerland",
       label: "B permit",
       note: "Residence rules and the wage check on a non-EU admission.",
+    },
+    {
+      href: "/wages/median-salary-switzerland",
+      label: "Median salary in Switzerland",
+      note: "The national median by industry, region, permit and education.",
     },
     {
       href: "/wages",

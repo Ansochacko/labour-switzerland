@@ -38,16 +38,16 @@ export const ESS_BRANCHES: { label: string; labelDe: string; median: number; slu
   { label: "Tobacco industry", labelDe: "Tabakindustrie", median: 14304 },
   { label: "Banks", labelDe: "Banken", median: 10723, slug: "banking-salary-switzerland" },
   { label: "Pharmaceutical industry", labelDe: "Pharmaindustrie", median: 10159, slug: "pharma-salary-switzerland" },
-  { label: "Research and development", labelDe: "Forschung und Entwicklung", median: 9139 },
+  { label: "Research and development", labelDe: "Forschung und Entwicklung", median: 9139, slug: "research-and-development-salary-switzerland" },
   { label: "Machinery industry", labelDe: "Maschinenindustrie", median: 7632, slug: "machinery-industry-salary-switzerland" },
-  { label: "Wholesale trade", labelDe: "Grosshandel", median: 7478 },
-  { label: "Aviation", labelDe: "Luftfahrt", median: 7134 },
+  { label: "Wholesale trade", labelDe: "Grosshandel", median: 7478, slug: "wholesale-salary-switzerland" },
+  { label: "Aviation", labelDe: "Luftfahrt", median: 7134, slug: "aviation-salary-switzerland" },
   { label: "Construction", labelDe: "Baugewerbe", median: 6616, slug: "construction-salary-switzerland" },
-  { label: "Metal production and processing", labelDe: "Metallerzeugung und -bearbeitung", median: 6279 },
+  { label: "Metal production and processing", labelDe: "Metallerzeugung und -bearbeitung", median: 6279, slug: "metal-industry-salary-switzerland" },
   { label: "Retail trade", labelDe: "Detailhandel", median: 5214, slug: "retail-salary-switzerland" },
   { label: "Gastronomy", labelDe: "Gastronomie", median: 4744, slug: "hospitality-salary-switzerland" },
   { label: "Accommodation", labelDe: "Beherbergung", median: 4715, slug: "hospitality-salary-switzerland" },
-  { label: "Personal services", labelDe: "Persönliche Dienstleistungen", median: 4496 },
+  { label: "Personal services", labelDe: "Persönliche Dienstleistungen", median: 4496, slug: "personal-services-salary-switzerland" },
 ];
 
 export const ESS_REGIONS: { label: string; median: number }[] = [
@@ -145,6 +145,56 @@ export const INDUSTRY_SALARIES: IndustrySalary[] = [
       `Median gross pay at Swiss banks: ${chf(10723)} a month for a full-time job (FSO survey 2024). Only 0.6% of bank jobs are low-wage. Yearly pay and context.`,
     branches: [{ label: "Banks", labelDe: "Banken", median: 10723, lowWageSharePercent: 0.6 }],
     jobs: ["Client advisor", "Relationship manager", "Compliance officer", "Financial analyst"],
+  },
+  {
+    slug: "research-and-development-salary-switzerland",
+    name: "Research and development",
+    inText: "research and development",
+    title: `R&D Salary in Switzerland: Median ${chf(9139)} a Month`,
+    description:
+      `Median gross pay in Swiss research and development: ${chf(9139)} a month for a full-time job (FSO survey 2024), well above the national median.`,
+    branches: [{ label: "Research and development", labelDe: "Forschung und Entwicklung", median: 9139 }],
+    jobs: ["Research scientist", "Laboratory technician", "Research engineer", "Clinical research associate"],
+  },
+  {
+    slug: "wholesale-salary-switzerland",
+    name: "Wholesale",
+    inText: "wholesale trade",
+    title: `Wholesale Salary in Switzerland: Median ${chf(7478)} a Month`,
+    description:
+      `Median gross pay in Swiss wholesale trade: ${chf(7478)} a month for a full-time job (FSO survey 2024). Yearly pay and comparison with the national median.`,
+    branches: [{ label: "Wholesale trade", labelDe: "Grosshandel", median: 7478 }],
+    jobs: ["Sales representative", "Purchasing agent", "Logistics coordinator", "Key account manager"],
+  },
+  {
+    slug: "aviation-salary-switzerland",
+    name: "Aviation",
+    inText: "aviation",
+    title: `Aviation Salary in Switzerland: Median ${chf(7134)} a Month`,
+    description:
+      `Median gross pay in Swiss aviation: ${chf(7134)} a month for a full-time job (FSO survey 2024). Yearly pay and comparison with the national median.`,
+    branches: [{ label: "Aviation", labelDe: "Luftfahrt", median: 7134 }],
+    jobs: ["Cabin crew member", "Pilot", "Ground handling agent", "Aircraft mechanic"],
+  },
+  {
+    slug: "metal-industry-salary-switzerland",
+    name: "Metal industry",
+    inText: "metal production and processing",
+    title: `Metal Industry Salary in Switzerland: Median ${chf(6279)}`,
+    description:
+      `Median gross pay in Swiss metal production and processing: ${chf(6279)} a month for a full-time job (FSO survey 2024). Yearly pay and national comparison.`,
+    branches: [{ label: "Metal production and processing", labelDe: "Metallerzeugung und -bearbeitung", median: 6279 }],
+    jobs: ["Metalworker", "Welder", "Machine operator", "Foundry worker"],
+  },
+  {
+    slug: "personal-services-salary-switzerland",
+    name: "Personal services",
+    inText: "personal services",
+    title: `Personal Services Salary in Switzerland: Median ${chf(4496)}`,
+    description:
+      `Median gross pay in Swiss personal services: ${chf(4496)} a month for a full-time job (FSO survey 2024). 56.3% of these jobs are low-wage jobs.`,
+    branches: [{ label: "Personal services", labelDe: "Persönliche Dienstleistungen", median: 4496, lowWageSharePercent: 56.3 }],
+    jobs: ["Hairdresser", "Beautician", "Laundry worker", "Dry cleaner"],
   },
 ];
 

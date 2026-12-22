@@ -27,6 +27,7 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
   {
     slug: "mechanical-engineer-salary-switzerland",
     title: "Senior Precision & Mechanical Engineer",
+    seoTitle: "Senior Mechanical Engineer",
     sector: "engineering",
     nogaCode: "GAV MEM",
     iscoCode: "ISCO-08 2144",
@@ -50,6 +51,7 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
   {
     slug: "financial-analyst-salary-switzerland",
     title: "Financial Analyst & Risk Controller",
+    seoTitle: "Financial Analyst",
     sector: "finance",
     nogaCode: "SBA TARIFF",
     iscoCode: "ISCO-08 2412",
@@ -73,6 +75,7 @@ export const WAGE_BENCHMARKS: WageBenchmark[] = [
   {
     slug: "registered-nurse-salary-switzerland",
     title: "Registered Healthcare Professional / Nurse",
+    seoTitle: "Registered Nurse",
     sector: "health",
     nogaCode: "CANTONAL CCT",
     iscoCode: "ISCO-08 2221",

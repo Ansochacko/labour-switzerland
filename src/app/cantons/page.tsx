@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Swiss Cantons & Tax Overview: Quellensteuer & NOV",
   description:
-    "Plain-English overview of Swiss cantonal tax sovereignty. Understand the 3-tier tax system (Bund, Kanton, Gemeinde), Quellensteuer withholding, and all 26 cantonal offices.",
+    "Plain-English overview of Swiss cantonal tax: the 3-tier system (Bund, Kanton, Gemeinde), Quellensteuer withholding and all 26 cantonal tax offices.",
   path: "/cantons",
 });
 

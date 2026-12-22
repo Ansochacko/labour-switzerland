@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Swiss Wages & Salary Benchmarks by Industry",
   description:
-    "Swiss salary benchmarks based on FSO Earnings Structure Survey and Collective Labor Agreements (GAV/CCT). Tech, MEM engineering, finance, healthcare, and cantonal minimum wages.",
+    "Swiss salary benchmarks from the FSO Earnings Structure Survey and collective agreements (GAV/CCT): tech, engineering, finance, healthcare and minimum wages.",
   path: "/wages",
 });
 

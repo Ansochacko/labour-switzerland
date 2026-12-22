@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { TrustCard } from "@/components/TrustCard";
 import { WAGE_BENCHMARKS, CANTONAL_MINIMUM_WAGES } from "@/data/wages";
+import { ESS, INDUSTRY_SALARIES, chf as surveyChf } from "@/data/earnings-survey";
 import { ArrowRight, ExternalLink, ShieldCheck, Scale, Banknote } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -119,6 +120,47 @@ export default function WagesPage() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Federal Statistical Office survey pages */}
+      <section className="w-full px-6 pt-8 bg-surface" aria-labelledby="survey-heading">
+        <div className="max-w-container mx-auto flex flex-col gap-4">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-wider text-secondary font-semibold">
+              FSO Earnings Structure Survey {ESS.year}
+            </span>
+            <h2 id="survey-heading" className="text-2xl font-semibold text-primary mt-1">
+              Median salary by industry
+            </h2>
+            <p className="text-sm text-on-surface-variant leading-relaxed mt-2 max-w-3xl">
+              The Swiss median gross wage is {surveyChf(ESS.medianMonthly)} a month for a full-time job. Each page below shows the Federal Statistical Office figure for one branch.
+            </p>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <li>
+              <Link
+                href="/wages/median-salary-switzerland"
+                className="flex h-full flex-col gap-1 rounded border border-outline-variant/60 bg-surface-container-lowest p-4 hover:bg-surface-container transition-colors"
+              >
+                <span className="text-sm font-semibold text-primary">Median salary in Switzerland</span>
+                <span className="font-mono text-xs text-on-surface-variant">{surveyChf(ESS.medianMonthly)} a month</span>
+              </Link>
+            </li>
+            {INDUSTRY_SALARIES.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/wages/industry/${item.slug}`}
+                  className="flex h-full flex-col gap-1 rounded border border-outline-variant/60 bg-surface-container-lowest p-4 hover:bg-surface-container transition-colors"
+                >
+                  <span className="text-sm font-semibold text-primary">{item.name} salary</span>
+                  <span className="font-mono text-xs text-on-surface-variant">
+                    {surveyChf(item.branches[0].median)} a month
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

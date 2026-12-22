@@ -1,5 +1,6 @@
 import { PERMITS } from "@/data/permits";
 import { CANTONAL_MINIMUM_WAGES, WAGE_BENCHMARKS } from "@/data/wages";
+import { ESS, INDUSTRY_SALARIES, chf as surveyChf } from "@/data/earnings-survey";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 function chf(amount: number): string {
@@ -52,6 +53,8 @@ Switzerland has no federal minimum wage. A 2014 referendum rejected a proposed f
 
 - [Minimum wage in Switzerland](${page("/wages/minimum-wage-switzerland")}): ${wageLines}. The other 21 cantons, including Zurich, Bern, Zug, and Vaud, have no statutory minimum. They use collective employment agreements (GAV/CCT) or standard employment contracts (NAV/CTT).
 - [Wages hub](${page("/wages")}): Sector benchmarks and the five cantonal floors.
+- [Median salary in Switzerland](${page("/wages/median-salary-switzerland")}): ${ESS.surveyName} of the Federal Statistical Office. Median gross wage ${surveyChf(ESS.medianMonthly)} a month for a full-time job, with figures by branch, region, residence permit and education.
+${INDUSTRY_SALARIES.map((item) => `- [${item.name} salary](${page(`/wages/industry/${item.slug}`)}): median gross wage ${surveyChf(item.branches[0].median)} a month in ${ESS.year} (Federal Statistical Office).`).join("\n")}
 
 ## Salary benchmarks
 

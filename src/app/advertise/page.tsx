@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Advertise",
   description:
-    "Sponsor placements on Labour Switzerland. Labelled slots on the gross pay calculator and permit guides. Editorial explanations of permits, tax, and wages stay independent.",
+    "Sponsor placements on Labour Switzerland: labelled slots on the pay calculator and permit guides. Editorial content on permits, tax and wages stays independent.",
   path: "/advertise",
 });
 

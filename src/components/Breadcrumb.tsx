@@ -8,9 +8,11 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
   items: BreadcrumbItem[];
+  /** Set to false on pages that already publish a BreadcrumbList in their own JSON-LD graph. */
+  jsonLd?: boolean;
 }
 
-export function Breadcrumb({ items }: BreadcrumbProps) {
+export function Breadcrumb({ items, jsonLd: emitJsonLd = true }: BreadcrumbProps) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -32,10 +34,12 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {emitJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-xs text-on-surface-variant flex-wrap">
         <Link href="/" className="hover:text-primary transition-colors">
           Labour Switzerland

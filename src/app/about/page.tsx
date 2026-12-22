@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "About the Independent Information Guide",
   description:
-    "Learn about Labour Switzerland's mission: delivering plain-English, permit-first guidance on residence permits, tax at source, and wage baselines in Switzerland.",
+    "Labour Switzerland's mission: plain-English, permit-first guidance on residence permits, tax at source and wage baselines in Switzerland.",
   path: "/about",
 });
 

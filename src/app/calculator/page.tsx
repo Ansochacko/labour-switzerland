@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Gross Pay Calculator Switzerland (Hourly, Monthly, 13th)",
   description:
-    "Free gross pay and hourly wage converter for Swiss employment contracts. Calculate 12 vs 13 month distributions, vacation pay allowance, and review standard payroll deductions.",
+    "Free gross pay and hourly wage converter for Swiss contracts. Compare 12 vs 13 monthly payments, add the vacation pay allowance and review standard deductions.",
   path: "/calculator",
 });
 

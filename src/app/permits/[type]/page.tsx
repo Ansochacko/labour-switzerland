@@ -26,12 +26,22 @@ const FEATURED_PERMIT_COPY: Record<string, { title: string; description: string 
   "b-permit-switzerland": {
     title: "B Permit Switzerland (2026): Rules, Tax and Path to C",
     description:
-      "Swiss B permit in 2026: 5 years for EU/EFTA, 1 year renewable for non-EU workers under a 4,500 quota. Quellensteuer rules, the 31 March tax deadline, and the path to a C permit.",
+      "Swiss B permit in 2026: 5 years for EU/EFTA, 1 year renewable for non-EU workers under a 4,500 quota. Quellensteuer, the 31 March deadline and the path to C.",
   },
   "c-permit-switzerland": {
     title: "C Permit Switzerland (2026): Eligibility and Settlement",
     description:
       "Swiss C permit eligibility: 5 years for EU-15 and EFTA, 10 years for other nationalities, or 5 years via VINTA. No quota, no employer tie, and no tax at source.",
+  },
+  "l-permit-switzerland": {
+    title: "L Permit Switzerland (2026): Short-Term Residence Rules",
+    description:
+      "Swiss L permit in 2026: short-term residence for fixed-term contracts of up to 364 days, with a 4,000 quota for non-EU workers. Tax at source and renewals.",
+  },
+  "g-permit-switzerland": {
+    title: "G Permit Switzerland (2026): Cross-Border Commuter Rules",
+    description:
+      "Swiss G permit in 2026: for EU/EFTA cross-border commuters who live abroad and return home at least weekly. Validity of up to 5 years, no quota, tax at source.",
   },
 };
 
@@ -133,10 +143,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const featured = FEATURED_PERMIT_COPY[permit.id];
 
   return buildPageMetadata({
-    title: featured?.title ?? `${permit.title} Explained: Rules, Tax & Rights`,
+    title: featured?.title ?? `${permit.code} Permit Switzerland (2026): Rules, Tax & Rights`,
     description:
       featured?.description ??
-      `${permit.title} (${permit.officialNameDe}) explained in plain English. Validity, employer mobility, Quellensteuer withholding tax, and C permit path.`,
+      `Swiss ${permit.code} permit (${permit.officialNameDe}) in plain English: validity, changing employer, Quellensteuer withholding tax and the path to a C permit.`,
     path: `/permits/${permit.id}`,
     type: "article",
   });
@@ -283,6 +293,7 @@ export default function PermitDetailPage({ params }: Props) {
       <div className="w-full bg-surface-container-low py-8 px-6 sm:px-8 border-b border-outline-variant/60">
         <div className="max-w-container mx-auto flex flex-col gap-6">
           <Breadcrumb
+            jsonLd={false}
             items={[
               { name: "Permit Guides", href: "/permits" },
               { name: `${permit.code} Permit` },

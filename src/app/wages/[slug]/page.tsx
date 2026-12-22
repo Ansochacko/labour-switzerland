@@ -10,6 +10,7 @@ import {
 } from "@/data/wages";
 import { ColumnTable, FactTable, RelatedGuides, type GuideLink } from "@/components/AnswerTables";
 import { ArrowRight, Clock } from "lucide-react";
+import type { WageBenchmark } from "@/types";
 import { CONTENT_UPDATED, SITE_URL, buildPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 const MINIMUM_WAGE_RELATED: GuideLink[] = [
@@ -68,10 +69,56 @@ function minimumWageDescription(): string {
               ? "Jura"
               : "Ticino";
     const hourly = canton.hourlyChf.replace(/^CHF\s+/, "").replace(" / hour", "");
-    return `${name} CHF ${hourly}`;
+    return `${name} ${hourly}`;
   }).join(", ");
 
-  return `No federal minimum wage in Switzerland. 2026 hourly floors: ${rates}.`;
+  return `Switzerland has no federal minimum wage. 2026 cantonal hourly floors in CHF: ${rates}.`;
+}
+
+function chf(amount: number): string {
+  return `CHF ${amount.toLocaleString("de-CH")}`;
+}
+
+function benchmarkDescription(benchmark: WageBenchmark): string {
+  const role = benchmark.seoTitle ?? benchmark.title;
+  return `${role} salary in Switzerland: median ${chf(benchmark.medianAnnualChf)} a year, middle band ${chf(benchmark.p25AnnualChf)} to ${benchmark.p75AnnualChf.toLocaleString("de-CH")}. Source survey named and checked for 2026.`;
+}
+
+function benchmarkRelated(current: WageBenchmark): GuideLink[] {
+  const others = WAGE_BENCHMARKS.filter((item) => item.slug !== current.slug).map((item) => ({
+    href: `/wages/${item.slug}`,
+    label: `${item.seoTitle ?? item.title} salary`,
+    note: `Published median of ${chf(item.medianAnnualChf)} a year. ${item.regionFocus}.`,
+  }));
+
+  return [
+    ...others,
+    {
+      href: "/wages/minimum-wage-switzerland",
+      label: "Cantonal minimum wages",
+      note: "2026 hourly floors in Geneva, Basel-Stadt, Neuchâtel, Jura, and Ticino.",
+    },
+    {
+      href: "/wages/13th-month-salary-switzerland",
+      label: "13th month salary",
+      note: "When the extra month is owed, and how it differs from a bonus.",
+    },
+    {
+      href: "/calculator",
+      label: "Gross pay calculator",
+      note: "Convert an annual offer across 12 or 13 payments and weekly hours.",
+    },
+    {
+      href: "/permits/b-permit-switzerland",
+      label: "B permit",
+      note: "Residence rules and the wage check on a non-EU admission.",
+    },
+    {
+      href: "/wages",
+      label: "All salary benchmarks",
+      note: "Published medians by sector, with the source survey for each.",
+    },
+  ];
 }
 
 interface Props {
@@ -103,7 +150,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return buildPageMetadata({
       title: "13th Month Salary in Switzerland Explained",
       description:
-        "Understand how the 13th month salary (13. Monatslohn / 13e salaire) works under Swiss employment law (CO Art. 322d). Pro-rata rules, tax at source, and contract customs.",
+        "How the 13th month salary (13. Monatslohn / 13e salaire) works under Swiss employment law (CO Art. 322d): pro-rata rules, tax at source and contract customs.",
       path: "/wages/13th-month-salary-switzerland",
       type: "article",
     });
@@ -119,8 +166,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return buildPageMetadata({
-    title: `${benchmark.title} Salary in Switzerland (2026)`,
-    description: `Published median salary benchmark for ${benchmark.title} in Switzerland: CHF ${benchmark.medianAnnualChf.toLocaleString("de-CH")}/yr. Sourced from the survey named on the page and re-checked for this 2026 guide.`,
+    title: `${benchmark.seoTitle ?? benchmark.title} Salary in Switzerland (2026)`,
+    description: benchmarkDescription(benchmark),
     path: `/wages/${benchmark.slug}`,
     type: "article",
   });
@@ -185,6 +232,7 @@ export default function WageDetailPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(minimumWageJsonLd) }}
         />
         <Breadcrumb
+          jsonLd={false}
           items={[
             { name: "Wages & Benchmarks", href: "/wages" },
             { name: "Minimum Wage Switzerland" },
@@ -492,8 +540,34 @@ export default function WageDetailPage({ params }: Props) {
     );
   }
 
+  const benchmarkUrl = `${SITE_URL}/wages/${benchmark.slug}`;
+  const benchmarkJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${benchmarkUrl}#article`,
+    headline: `${benchmark.seoTitle ?? benchmark.title} Salary in Switzerland (2026)`,
+    description: benchmarkDescription(benchmark),
+    dateModified: CONTENT_UPDATED,
+    inLanguage: "en",
+    mainEntityOfPage: benchmarkUrl,
+    author: {
+      "@type": "Organization",
+      name: "Labour Switzerland",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Labour Switzerland",
+      url: SITE_URL,
+    },
+  };
+
   return (
     <div className="w-full max-w-container mx-auto px-6 py-12 flex flex-col gap-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(benchmarkJsonLd) }}
+      />
       <Breadcrumb
         items={[
           { name: "Wages & Benchmarks", href: "/wages" },
@@ -588,6 +662,49 @@ export default function WageDetailPage({ params }: Props) {
         sourceLabel="Published Survey Data"
       />
 
+      <section id="figures" aria-labelledby="figures-heading" className="flex flex-col gap-3">
+        <h2 id="figures-heading" className="text-2xl font-semibold text-primary">
+          {benchmark.seoTitle ?? benchmark.title} pay in Switzerland at a glance
+        </h2>
+        <FactTable
+          caption={`Published salary figures for ${benchmark.title} in Switzerland`}
+          headers={["Measure", "Published figure"]}
+          rows={[
+            { label: "Median annual base salary", value: `${chf(benchmark.medianAnnualChf)} gross per year` },
+            {
+              label: `Monthly equivalent (${benchmark.monthsCount} payments)`,
+              value: `${chf(benchmark.monthlyBaseChf)} gross per month`,
+            },
+            { label: "Lower quartile (P25)", value: `${chf(benchmark.p25AnnualChf)} per year` },
+            { label: "Upper quartile (P75)", value: `${chf(benchmark.p75AnnualChf)} per year` },
+            { label: "Standard working week", value: `${benchmark.standardHours} hours` },
+            { label: "Region focus", value: benchmark.regionFocus },
+            {
+              label: "Classification",
+              value: [benchmark.nogaCode, benchmark.iscoCode].filter(Boolean).join(" · "),
+            },
+            { label: "Source", value: `${benchmark.sourceSurvey} (${benchmark.sourceAuthority})` },
+            { label: "Last checked", value: benchmark.verificationDate },
+          ]}
+        />
+        {benchmark.detailsHtml ? (
+          <p className="text-sm text-on-surface-variant leading-relaxed max-w-3xl">
+            {benchmark.detailsHtml}
+          </p>
+        ) : null}
+        <p className="text-xs text-on-surface-muted leading-relaxed max-w-3xl">
+          Figures are gross base salary and exclude executive profit shares. Half of the published salaries sit between the lower and upper quartile. Whether pay is spread over 12 or 13 payments is set by the contract, so compare offers on the annual figure. See the{" "}
+          <Link href="/wages/13th-month-salary-switzerland" className="text-primary font-semibold hover:underline">
+            13th month salary guide
+          </Link>{" "}
+          and the{" "}
+          <Link href="/wages/minimum-wage-switzerland" className="text-primary font-semibold hover:underline">
+            cantonal minimum wages
+          </Link>
+          .
+        </p>
+      </section>
+
       {/* Details & Calculator Callout */}
       <div className="p-6 bg-surface-container-low rounded border border-outline-variant/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex flex-col gap-2 max-w-2xl">
@@ -605,6 +722,8 @@ export default function WageDetailPage({ params }: Props) {
           Open Gross Calculator →
         </Link>
       </div>
+
+      <RelatedGuides links={benchmarkRelated(benchmark)} />
     </div>
   );
 }

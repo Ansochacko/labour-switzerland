@@ -43,6 +43,8 @@ export interface Permit {
 export interface WageBenchmark {
   slug: string;
   title: string;
+  /** Shorter role name for the document title when `title` is too long for search results. */
+  seoTitle?: string;
   sector: string; // 'tech' | 'engineering' | 'finance' | 'health' | 'standard'
   nogaCode?: string;
   iscoCode?: string;

@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://labourswitzerland.com"),
   title: {
-    default: "Labour Switzerland — Swiss Residence Permits, Wages & Tax Rights",
+    default: "Labour Switzerland — Swiss Work Permits, Wages & Tax Rights",
     template: "%s | Labour Switzerland",
   },
   description:
@@ -52,14 +52,14 @@ export const metadata: Metadata = {
     locale: "en_CH",
     url: "https://labourswitzerland.com",
     siteName: "Labour Switzerland",
-    title: "Labour Switzerland — Swiss Residence Permits, Wages & Tax Rights",
+    title: "Labour Switzerland — Swiss Work Permits, Wages & Tax Rights",
     description:
       "Plain-English guide to Swiss work permits (B, L, G, C), withholding tax (Quellensteuer), and benchmark wages. Sourced from SEM guidelines and FSO data.",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Labour Switzerland — Swiss Residence Permits, Wages & Tax Rights",
+    title: "Labour Switzerland — Swiss Work Permits, Wages & Tax Rights",
     description:
       "Plain-English guide to Swiss work permits (B, L, G, C), withholding tax (Quellensteuer), and benchmark wages. Sourced from SEM guidelines and FSO data.",
     images: [OG_IMAGE],

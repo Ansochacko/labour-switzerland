@@ -11,10 +11,14 @@ export function serializeJsonLd(data: unknown): string {
 }
 
 /**
- * Document titles use the root template (`%s | Labour Switzerland`).
- * Social titles do not: Next.js applies `title.template` only to the
- * document title, so Open Graph and Twitter titles include the brand once.
+ * Document titles use the root template (`%s | Labour Switzerland`) only
+ * while the full title stays within TITLE_MAX characters. Longer page titles
+ * are emitted without the brand suffix so search results do not cut them off.
+ * Social titles do not use the template: Next.js applies `title.template`
+ * only to the document title, so Open Graph and Twitter titles include the
+ * brand once.
  */
+export const TITLE_MAX = 60;
 export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
@@ -40,7 +44,7 @@ export function buildPageMetadata({
   const socialTitle = `${title} | ${SITE_NAME}`;
 
   return {
-    title,
+    title: socialTitle.length > TITLE_MAX ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,

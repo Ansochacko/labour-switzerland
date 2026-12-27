@@ -6,6 +6,9 @@ import { ArrowRight, Calculator, ShieldCheck, Info } from "lucide-react";
 export default function HomePage() {
   return (
     <div className="flex flex-col w-full">
+      <div className="w-full max-w-container mx-auto px-6">
+        <HouseAds />
+      </div>
       {/* Top Independence Notice Banner (Prominent Sitewide Independence Framing) */}
       <aside aria-label="Independence disclosure" className="w-full bg-surface-container-low border-b border-outline-variant/60 py-2.5 px-6">
         <div className="max-w-container mx-auto flex items-center justify-between gap-4 text-xs text-on-surface-variant font-mono">
@@ -461,10 +464,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <div className="w-full max-w-container mx-auto px-6">
-        <HouseAds />
-      </div>
 
       {/* Prominent Independence Callout Banner */}
       <section className="w-full bg-surface py-12">

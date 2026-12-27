@@ -269,6 +269,9 @@ export default function PermitDetailPage({ params }: Props) {
 
   return (
     <div className="w-full flex flex-col">
+      <div className="w-full max-w-container mx-auto px-6">
+        <SponsorSlot placement="permit" />
+      </div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -681,7 +684,6 @@ export default function PermitDetailPage({ params }: Props) {
                 ))}
               </div>
             </section>
-            <SponsorSlot placement="permit" />
           </div>
 
           {/* Right Rail Column (4 cols) */}

@@ -15,6 +15,9 @@ export const metadata = buildPageMetadata({
 export default function CalculatorPage() {
   return (
     <div className="w-full flex flex-col">
+      <div className="w-full max-w-container mx-auto px-6">
+        <SponsorSlot placement="calculator" />
+      </div>
       {/* Top Independence Notice Banner */}
       <aside aria-label="Independence disclosure" className="w-full bg-surface-container-low border-b border-outline-variant/60 py-2.5 px-6">
         <div className="max-w-container mx-auto flex items-center justify-between gap-4 text-xs text-on-surface-variant font-mono">
@@ -92,7 +95,6 @@ export default function CalculatorPage() {
       {/* Main Interactive Engine */}
       <div className="max-w-container mx-auto px-6 py-12 w-full">
         <CalculatorWidget />
-        <SponsorSlot placement="calculator" />
       </div>
     </div>
   );

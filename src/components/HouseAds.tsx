@@ -1,40 +1,25 @@
-/** The owner's own ad and two open spots. Shown when a placement has no sponsor. */
+/** The owner's own ad and two open spots, as a slim banner. Shown when there is no paid sponsor. */
 export function HouseAds() {
   return (
-    <aside aria-label="Advertising" className="my-6">
-      <div className="flex flex-col gap-5 rounded border border-outline-variant/80 bg-surface-container-lowest p-4 shadow-sm sm:flex-row sm:items-center">
-        <video
-          className="w-full max-w-[220px] shrink-0 rounded-lg"
-          controls
-          playsInline
-          preload="none"
-          poster="/ads/operor-ad.jpg"
-          width="576"
-          height="720"
-          aria-label="Operor advertisement video, 16 seconds"
-        >
-          <source src="/ads/operor-ad.mp4" type="video/mp4" />
-        </video>
+    <aside aria-label="Advertising" className="my-4 grid gap-2 md:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="flex items-center gap-4 p-3 rounded border border-outline-variant bg-surface-container-lowest">
+        <a className="block w-24 shrink-0" href="/ads/operor-ad.mp4" target="_blank" rel="sponsored noopener">
+          <img src="/ads/operor-watch.jpg" width="192" height="284" alt="Watch the Operor video, 16 seconds" className="block h-auto w-full rounded-lg" />
+        </a>
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted font-semibold">Advertisement</p>
-          <a href="https://www.linkedin.com/company/operor-it" target="_blank" rel="sponsored noopener noreferrer" className="mt-1 block text-base font-semibold text-primary hover:underline">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">Advertisement</p>
+          <a href="https://www.linkedin.com/company/operor-it" target="_blank" rel="sponsored noopener noreferrer" className="block text-base font-bold leading-snug hover:underline text-primary">
             Operor: Sharper minds. Smaller bills.
           </a>
-          <p className="mt-1 text-sm text-on-surface-variant leading-relaxed">
-            Is your dev bill too big? Operor finds remote developers and testers for small software companies.
-          </p>
-          <a href="https://www.linkedin.com/company/operor-it" target="_blank" rel="sponsored noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-primary underline">
-            Message Operor on LinkedIn →
-          </a>
-          <p className="mt-3 text-[11px] text-on-surface-variant leading-relaxed">Labour Switzerland and Operor have the same owner. This ad is not part of Labour Switzerland&apos;s permit, tax or wage information.</p>
+          <p className="mt-1 text-sm leading-snug text-on-surface-variant">Remote developers and testers for small software companies.</p>
+          <p className="mt-1 text-[11px] leading-snug text-on-surface-variant">Same owner as Labour Switzerland. Not part of our permit or wage information.</p>
         </div>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
         {[1, 2].map((spot) => (
-          <a key={spot} href="/advertise" className="block rounded border border-dashed border-outline-variant bg-surface-container-lowest p-4 hover:border-primary">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted font-semibold block">Ad space {spot}</span>
-            <span className="mt-1 block text-sm font-semibold text-primary">Your ad here</span>
-            <span className="mt-3 text-[11px] text-on-surface-variant leading-relaxed block">$80 per spot. Contact us to book it →</span>
+          <a key={spot} href="/advertise" className="flex flex-col justify-center border-dashed px-3 py-2 no-underline rounded border border-outline-variant bg-surface-container-lowest">
+            <span className="text-sm font-bold text-primary">Your ad here</span>
+            <span className="text-[11px] leading-snug text-on-surface-variant">$80 for 1 month. Contact us →</span>
           </a>
         ))}
       </div>

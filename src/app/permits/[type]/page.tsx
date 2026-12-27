@@ -440,7 +440,6 @@ export default function PermitDetailPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Main Content Column (8 cols) */}
           <div className="lg:col-span-8 flex flex-col gap-14">
-            <SponsorSlot placement="permit" />
             {/* Section 01: Legal Foundation */}
             <section id="legal-scope" className="flex flex-col gap-6">
               <div className="flex items-center justify-between pb-2 bg-surface-container-high/40 p-3 rounded">
@@ -682,6 +681,7 @@ export default function PermitDetailPage({ params }: Props) {
                 ))}
               </div>
             </section>
+            <SponsorSlot placement="permit" />
           </div>
 
           {/* Right Rail Column (4 cols) */}

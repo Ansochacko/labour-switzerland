@@ -1,3 +1,4 @@
+import { HouseAds } from "@/components/HouseAds";
 import Link from "next/link";
 import { TrustCard } from "@/components/TrustCard";
 import { ArrowRight, Calculator, ShieldCheck, Info } from "lucide-react";
@@ -460,6 +461,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="w-full max-w-container mx-auto px-6">
+        <HouseAds />
+      </div>
 
       {/* Prominent Independence Callout Banner */}
       <section className="w-full bg-surface py-12">

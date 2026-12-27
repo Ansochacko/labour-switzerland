@@ -63,7 +63,7 @@ export default function AboutPage() {
               Labour Switzerland is an independent information service. We are not a government agency, we do not issue residence authorizations, and we are not affiliated with or operated by the State Secretariat for Migration (SEM), the State Secretariat for Economic Affairs (SECO), or any cantonal migration/tax office.
             </p>
           <p>
-            Our work is entirely funded through transparent educational operations without commercial sponsorship compromise.
+            The site carries labelled advertisements, including one for Operor, a business with the same owner. Advertisers do not change permit rules, tax information, or wage figures.
           </p>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { HouseAds } from "@/components/HouseAds";
 import { SPONSOR_SLOTS, type SponsorPlacement } from "@/data/sponsors";
 
 interface SponsorSlotProps {
@@ -8,7 +9,7 @@ export function SponsorSlot({ placement }: SponsorSlotProps) {
   const sponsor = SPONSOR_SLOTS[placement];
 
   if (!sponsor?.name || !sponsor.href) {
-    return null;
+    return <HouseAds />;
   }
 
   return (

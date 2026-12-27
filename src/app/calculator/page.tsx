@@ -91,8 +91,8 @@ export default function CalculatorPage() {
 
       {/* Main Interactive Engine */}
       <div className="max-w-container mx-auto px-6 py-12 w-full">
-        <SponsorSlot placement="calculator" />
         <CalculatorWidget />
+        <SponsorSlot placement="calculator" />
       </div>
     </div>
   );

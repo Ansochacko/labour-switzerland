@@ -70,7 +70,7 @@ export default function AdvertisePage() {
       <section className="bg-surface-container-low p-6 rounded border border-outline-variant/60 flex flex-col gap-4 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
         <h2 className="text-base font-semibold text-primary">How a slot behaves</h2>
         <p>
-          Until a sponsor is configured, the slot is not rendered, so readers do not see an empty advertisement. When a sponsor is set, the slot shows a visible <strong className="text-on-surface">Sponsor</strong> label and the link uses <span className="font-mono">rel=&quot;sponsored&quot;</span>.
+          Until a sponsor is configured, the slot shows an advertisement for Operor, a business with the same owner as this site, and two open spots marked “Your ad here”. Each open spot costs $80. When a sponsor is set, the slot shows a visible <strong className="text-on-surface">Sponsor</strong> label and the link uses <span className="font-mono">rel=&quot;sponsored&quot;</span>.
         </p>
         <p>
           Sponsored placements do not change permit rules, quota figures, cantonal minimum wages, or salary baselines. Copy that could be read as an endorsement by SEM, SECO, ESTV, or a canton is not accepted.
